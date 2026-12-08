@@ -99,7 +99,8 @@ public class JsonTokenizer {
 
       if (c == '\n') {
         line++;
-        column = 1;
+        // advance() increments column, so the first character of the new line ends up at column 1
+        column = 0;
         advance();
       } else if (Character.isWhitespace(c)) {
         advance();
@@ -193,7 +194,8 @@ public class JsonTokenizer {
       : stringTokenWithEscapesBuilder.toString();
 
     textIndex = localPos;
-    column += localPos - start;
+    // move column to the closing quote (+1 for the opening quote), then advance past it
+    column += localPos - start + 1;
     advance();
 
     return new Token(TokenType.STRING, tokenValue, line, initialColumn);

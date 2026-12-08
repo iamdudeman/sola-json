@@ -22,6 +22,51 @@ class JsonTokenizerTest {
     }
 
     @Test
+    void whenInvalidCharacterAtStartOfLine_shouldReportColumnOne() {
+      var input = "[\ninvalid";
+
+      InvalidCharacterException exception = assertThrows(InvalidCharacterException.class, () -> {
+        var tokenizer = new JsonTokenizer(input);
+        tokenizer.getNextToken();
+        tokenizer.getNextToken();
+      });
+
+      assertEquals('i', exception.getInvalidCharacter());
+      assertEquals(2, exception.getLine());
+      assertEquals(1, exception.getColumn());
+    }
+
+    @Test
+    void shouldTrackLineAndColumnAcrossLines() {
+      var input = "{\n  \"a\": 1\n}";
+      var tokenizer = new JsonTokenizer(input);
+
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.L_CURLY, 1, 1);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.STRING, 2, 3);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.COLON, 2, 6);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.NUMBER, 2, 8);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.R_CURLY, 3, 1);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.EOF, 3, 2);
+    }
+
+    @Test
+    void shouldTrackColumnAfterString() {
+      var input = "\"ab\": \"c\\nd\",";
+      var tokenizer = new JsonTokenizer(input);
+
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.STRING, 1, 1);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.COLON, 1, 5);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.STRING, 1, 7);
+      assertLineAndColumn(tokenizer.getNextToken(), TokenType.COMMA, 1, 13);
+    }
+
+    private void assertLineAndColumn(Token token, TokenType expectedType, int expectedLine, int expectedColumn) {
+      assertEquals(expectedType, token.type(), token::toString);
+      assertEquals(expectedLine, token.line(), () -> "line of " + token);
+      assertEquals(expectedColumn, token.column(), () -> "column of " + token);
+    }
+
+    @Test
     void shouldEndWithEof() {
       var input = "  ";
 
