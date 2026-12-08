@@ -155,7 +155,7 @@ Results (average time per parse, lower is better; JDK 17, `Mode.AverageTime`, 2 
 
 | File                 | Size    | sola-json | sola-json (tokenize only) | gson      | Jackson   |
 |----------------------|---------|-----------|---------------------------|-----------|-----------|
-| users.json           | 5.6 KB  | 13.3 µs   | 9.3 µs                    | 9.2 µs    | 7.9 µs    |
-| comments.json        | 158 KB  | 404 µs    | 398 µs                    | 332 µs    | 213 µs    |
-| photos.json          | 1.1 MB  | 2.59 ms   | 1.43 ms                   | 1.53 ms   | 1.38 ms   |
-| big-file.json        | 8.7 MB  | 24.1 ms   | 17.6 ms                   | 17.7 ms   | 12.7 ms   |
+| users.json           | 5.6 KB  | 11.3 µs   | 8.7 µs                    | 8.9 µs    | 7.8 µs    |
+| comments.json        | 158 KB  | 393 µs    | 313 µs                    | 329 µs    | 207 µs    |
+| photos.json          | 1.1 MB  | 2.15 ms   | 1.45 ms                   | 1.51 ms   | 1.35 ms   |
+| big-file.json        | 8.7 MB  | 21.8 ms   | 15.4 ms                   | 16.6 ms   | 12.6 ms   |
