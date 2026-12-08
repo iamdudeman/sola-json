@@ -421,6 +421,45 @@ class JsonTokenizerTest {
       }
 
       @Test
+      void whenInvalidExponentOnSecondLine_ShouldReportExponentColumn() {
+        var input = "\n  2e ";
+
+        InvalidExponentNumberException exception = assertThrows(
+          InvalidExponentNumberException.class,
+          () -> createTest(input).assertNextToken(TokenType.NUMBER)
+        );
+        assertEquals(2, exception.getLine());
+        assertEquals(4, exception.getColumn());
+      }
+
+      @Test
+      void whenMinusWithoutDigit_ShouldThrowException() {
+        assertThrows(InvalidNegativeNumberException.class, () -> createTest(" -.5").assertNextToken(TokenType.NUMBER));
+        assertThrows(InvalidNegativeNumberException.class, () -> createTest(" -e5").assertNextToken(TokenType.NUMBER));
+        assertThrows(InvalidNegativeNumberException.class, () -> createTest("-").assertNextToken(TokenType.NUMBER));
+      }
+
+      @Test
+      void whenNegativeLeadingZero_ShouldThrow() {
+        InvalidLeadingZeroNumberException exception = assertThrows(
+          InvalidLeadingZeroNumberException.class,
+          () -> createTest(" -01").assertNextToken(TokenType.NUMBER)
+        );
+        assertEquals(1, exception.getLine());
+        assertEquals(2, exception.getColumn());
+      }
+
+      @Test
+      void whenNumberAtEndOfInput_ShouldTrackColumn() {
+        var tokenizer = new JsonTokenizer("-12.5e+3");
+
+        assertEquals("-12.5e+3", tokenizer.getNextToken().value());
+        Token eof = tokenizer.getNextToken();
+        assertEquals(TokenType.EOF, eof.type());
+        assertEquals(9, eof.column());
+      }
+
+      @Test
       void whenFractionAndExponent_ShouldRecognize() {
         var input = " 2.3e5 -3.2e-3";
 
