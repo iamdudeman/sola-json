@@ -144,16 +144,18 @@ Benchmarked against [Google gson](https://github.com/google/gson) and [Jackson](
 [jmh](https://github.com/openjdk/jmh) benchmark file can be
 viewed [here](src/test/java/technology/sola/json/jmh/SolaJsonBenchmark.java)
 
-Execute benchmark view Gradle task `jmhBenchmark` in verification category.
+Execute benchmark via Gradle task `jmhBenchmark` in verification category. Each benchmark runs once per input file.
+A subset can be run by passing JMH arguments, for example:
 
-Results:
+```shell
+./gradlew jmhBenchmark --args="solaJson -p file=big-file"
 ```
-Benchmark                                  Mode  Cnt   Score   Error  Units
-SolaJsonBenchmark.gsonBig                    ss   50  21.239 ± 2.119  ms/op
-SolaJsonBenchmark.gsonSmall                  ss   50   3.238 ± 0.234  ms/op
-SolaJsonBenchmark.jacksonBig                 ss   50  16.775 ± 1.209  ms/op
-SolaJsonBenchmark.jacksonSmall               ss   50   3.436 ± 0.438  ms/op
-SolaJsonBenchmark.solaJsonBig                ss   50  26.956 ± 1.810  ms/op
-SolaJsonBenchmark.solaJsonBigTokenizeOnly    ss   50  17.729 ± 0.857  ms/op
-SolaJsonBenchmark.solaJsonSmall              ss   50   5.865 ± 0.296  ms/op
-```
+
+Results (average time per parse, lower is better; JDK 17, `Mode.AverageTime`, 2 forks × 5 iterations):
+
+| File                 | Size    | sola-json | sola-json (tokenize only) | gson      | Jackson   |
+|----------------------|---------|-----------|---------------------------|-----------|-----------|
+| users.json           | 5.6 KB  | 13.2 µs   | 9.4 µs                    | 9.1 µs    | 7.7 µs    |
+| comments.json        | 158 KB  | 395 µs    | 385 µs                    | 325 µs    | 208 µs    |
+| photos.json          | 1.1 MB  | 2.17 ms   | 1.39 ms                   | 1.53 ms   | 1.35 ms   |
+| big-file.json        | 8.7 MB  | 23.5 ms   | 17.4 ms                   | 17.3 ms   | 12.4 ms   |

@@ -4,123 +4,83 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonParser;
 import org.openjdk.jmh.annotations.*;
-import org.openjdk.jmh.infra.Blackhole;
+import technology.sola.json.JsonElement;
 import technology.sola.json.SolaJson;
 import technology.sola.json.tokenizer.JsonTokenizer;
 import technology.sola.json.tokenizer.TokenType;
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.util.Objects;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Compares sola-json parsing against Gson and Jackson tree parsing.
+ * <p>
+ * Each benchmark runs once per input file (see {@link #file}), so results can be compared per file size and shape.
+ * Parser instances that are designed to be reused (SolaJson, Jackson's ObjectMapper) are created once in setup so that
+ * only parsing is measured.
+ * <p>
+ * Run all: {@code ./gradlew jmhBenchmark}
+ * <br>
+ * Run a subset, e.g.: {@code ./gradlew jmhBenchmark --args="solaJson -p file=big-file"}
+ */
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.SingleShotTime)
-@OutputTimeUnit(TimeUnit.MILLISECONDS)
-@Fork(value = 5, warmups = 2)
-@Warmup(iterations = 5)
-@Measurement(iterations = 10)
+@BenchmarkMode(Mode.AverageTime)
+@OutputTimeUnit(TimeUnit.MICROSECONDS)
+@Fork(value = 2, jvmArgsAppend = {"-Xms2g", "-Xmx2g"})
+@Warmup(iterations = 5, time = 1)
+@Measurement(iterations = 5, time = 1)
 public class SolaJsonBenchmark {
-  @Benchmark
-  public void solaJsonSmall(BenchmarkState benchmarkState, Blackhole blackhole) {
-    blackhole.consume(
-      new SolaJson().parse(benchmarkState.commentsJsonString)
-    );
+  @Param({"users", "comments", "photos", "big-file"})
+  private String file;
 
-    blackhole.consume(
-      new SolaJson().parse(benchmarkState.photosJsonString)
-    );
+  private String json;
+  private SolaJson solaJson;
+  private ObjectMapper objectMapper;
 
-    blackhole.consume(
-      new SolaJson().parse(benchmarkState.usersJsonString)
-    );
+  @Setup(Level.Trial)
+  public void setup() throws IOException {
+    json = readResource("/performance/" + file + ".json");
+    solaJson = new SolaJson();
+    objectMapper = new ObjectMapper();
   }
 
   @Benchmark
-  public void solaJsonBigTokenizeOnly(BenchmarkState benchmarkState, Blackhole blackhole) {
-    var tokenizer = new JsonTokenizer(benchmarkState.bigJsonString);
+  public JsonElement solaJson() {
+    return solaJson.parse(json);
+  }
+
+  @Benchmark
+  public int solaJsonTokenizeOnly() {
+    // returns the token count (rather than consuming every token) so tokens are treated the same as in the parser
+    JsonTokenizer tokenizer = new JsonTokenizer(json);
+    int tokenCount = 0;
 
     while (tokenizer.getNextToken().type() != TokenType.EOF) {
-      blackhole.consume("");
+      tokenCount++;
     }
 
-    blackhole.consume(
-      tokenizer
-    );
+    return tokenCount;
   }
 
   @Benchmark
-  public void solaJsonBig(BenchmarkState benchmarkState, Blackhole blackhole) {
-    blackhole.consume(
-      new SolaJson().parse(benchmarkState.bigJsonString)
-    );
+  public com.google.gson.JsonElement gson() {
+    return JsonParser.parseString(json);
   }
 
   @Benchmark
-  public void gsonSmall(BenchmarkState benchmarkState, Blackhole blackhole) {
-    blackhole.consume(
-      JsonParser.parseString(benchmarkState.commentsJsonString)
-    );
-
-    blackhole.consume(
-      JsonParser.parseString(benchmarkState.photosJsonString)
-    );
-
-    blackhole.consume(
-      JsonParser.parseString(benchmarkState.usersJsonString)
-    );
+  public com.fasterxml.jackson.databind.JsonNode jackson() throws JsonProcessingException {
+    return objectMapper.readTree(json);
   }
 
-  @Benchmark
-  public void gsonBig(BenchmarkState benchmarkState, Blackhole blackhole) {
-    blackhole.consume(
-      JsonParser.parseString(benchmarkState.bigJsonString)
-    );
-  }
+  private static String readResource(String resourcePath) throws IOException {
+    try (InputStream inputStream = SolaJsonBenchmark.class.getResourceAsStream(resourcePath)) {
+      if (inputStream == null) {
+        throw new IOException("Benchmark resource not found: " + resourcePath);
+      }
 
-  @Benchmark
-  public void jacksonSmall(BenchmarkState benchmarkState, Blackhole blackhole) throws JsonProcessingException {
-    blackhole.consume(
-      new ObjectMapper().readTree(benchmarkState.commentsJsonString)
-    );
-
-    blackhole.consume(
-      new ObjectMapper().readTree(benchmarkState.photosJsonString)
-    );
-
-    blackhole.consume(
-      new ObjectMapper().readTree(benchmarkState.usersJsonString)
-    );
-  }
-
-  @Benchmark
-  public void jacksonBig(BenchmarkState benchmarkState, Blackhole blackhole) throws JsonProcessingException {
-    blackhole.consume(
-      new ObjectMapper().readTree(benchmarkState.bigJsonString)
-    );
-  }
-
-  @State(Scope.Thread)
-  public static class BenchmarkState {
-    private String commentsJsonString;
-    private String photosJsonString;
-    private String usersJsonString;
-    private String bigJsonString;
-
-    @Setup
-    public void prepare() throws IOException {
-      System.out.println("\nLoading files for benchmark...");
-      commentsJsonString = readFileToString("/performance/comments.json");
-      photosJsonString = readFileToString("/performance/photos.json");
-      usersJsonString = readFileToString("/performance/users.json");
-      bigJsonString = readFileToString("/performance/big-file.json");
-    }
-
-    private String readFileToString(String resourcePath) throws IOException {
-      return Files.readString(new File(
-        Objects.requireNonNull(getClass().getResource(resourcePath)).getFile()
-      ).toPath());
+      return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
     }
   }
 }
