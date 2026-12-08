@@ -462,7 +462,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    * @return this
    */
   public JsonArray add(@Nullable Boolean value) {
-    add(value == null ? JsonElement.NULL : new JsonElement(value));
+    add(value == null ? JsonElement.NULL : (value ? JsonElement.TRUE : JsonElement.FALSE));
 
     return this;
   }

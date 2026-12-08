@@ -606,7 +606,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @return this
    */
   public JsonObject put(String key, @Nullable Boolean value) {
-    put(key, value == null ? JsonElement.NULL : new JsonElement(value));
+    put(key, value == null ? JsonElement.NULL : (value ? JsonElement.TRUE : JsonElement.FALSE));
 
     return this;
   }

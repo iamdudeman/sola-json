@@ -109,11 +109,11 @@ public class JsonParser {
       case L_CURLY -> new JsonElement(ruleObject());
       case TRUE -> {
         eat(TokenType.TRUE);
-        yield new JsonElement(true);
+        yield JsonElement.TRUE;
       }
       case FALSE -> {
         eat(TokenType.FALSE);
-        yield new JsonElement(false);
+        yield JsonElement.FALSE;
       }
       case NULL -> {
         eat(TokenType.NULL);

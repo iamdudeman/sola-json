@@ -16,8 +16,16 @@ public class JsonElement {
    * Represents the JSON null value.
    */
   public static final JsonElement NULL = new JsonElement();
+  /**
+   * Represents the JSON true value.
+   */
+  public static final JsonElement TRUE = new JsonElement(Boolean.TRUE);
+  /**
+   * Represents the JSON false value.
+   */
+  public static final JsonElement FALSE = new JsonElement(Boolean.FALSE);
   private final JsonElementType type;
-  @Nullable private Object value;
+  @Nullable private final Object value;
 
   /**
    * Creates a JsonElement with type {@link JsonElementType#LONG} if value is non-null or {@link JsonElementType#NULL}
@@ -244,5 +252,6 @@ public class JsonElement {
    */
   private JsonElement() {
     type = JsonElementType.NULL;
+    value = null;
   }
 }
