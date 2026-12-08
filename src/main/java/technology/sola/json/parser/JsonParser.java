@@ -123,17 +123,27 @@ public class JsonParser {
       case NUMBER -> {
         String value = eat(TokenType.NUMBER).value();
 
-        if (value.contains(".") || value.contains("e") || value.contains("E")) {
-          yield new JsonElement(Double.parseDouble(value));
-        } else {
-          yield new JsonElement(Long.parseLong(value));
-        }
+        yield isDecimalNumber(value)
+          ? new JsonElement(Double.parseDouble(value))
+          : new JsonElement(Long.parseLong(value));
       }
       default -> throw new InvalidSyntaxException(
         currentToken,
         TokenType.L_BRACKET, TokenType.L_CURLY, TokenType.TRUE, TokenType.FALSE, TokenType.NULL, TokenType.STRING, TokenType.NUMBER
       );
     };
+  }
+
+  private static boolean isDecimalNumber(String value) {
+    for (int i = 0; i < value.length(); i++) {
+      char c = value.charAt(i);
+
+      if (c == '.' || c == 'e' || c == 'E') {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   private Token eat(TokenType tokenType) {
