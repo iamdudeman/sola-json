@@ -29,6 +29,8 @@ public class JsonTokenizer {
    * @return finds and returns the next valid token in the string
    */
   public Token getNextToken() {
+    skipWhitespace();
+
     int line = this.line;
     int column = this.column;
 
@@ -37,18 +39,6 @@ public class JsonTokenizer {
     }
 
     char unboxedCurrentChar = currentChar;
-
-    if (unboxedCurrentChar == '\n') {
-      this.line++;
-      this.column = 1;
-      advance();
-      return getNextToken();
-    }
-
-    if (Character.isWhitespace(unboxedCurrentChar)) {
-      advance();
-      return getNextToken();
-    }
 
     if (unboxedCurrentChar == ':') {
       advance();
@@ -101,6 +91,22 @@ public class JsonTokenizer {
     }
 
     throw new InvalidCharacterException(unboxedCurrentChar, line, column);
+  }
+
+  private void skipWhitespace() {
+    while (!isDone) {
+      char c = currentChar;
+
+      if (c == '\n') {
+        line++;
+        column = 1;
+        advance();
+      } else if (Character.isWhitespace(c)) {
+        advance();
+      } else {
+        return;
+      }
+    }
   }
 
   private Token tokenTrue() {
