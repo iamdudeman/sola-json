@@ -209,59 +209,59 @@ public class JsonTokenizer {
     int startColumn = column;
     int startIndex = textIndex;
     int pos = startIndex;
-    char c = buffer[pos];
+    char character = buffer[pos];
 
-    if (c == '-') {
-      c = ++pos < length ? buffer[pos] : '\0';
+    if (character == '-') {
+      character = ++pos < length ? buffer[pos] : '\0';
 
-      if (!isDigit(c)) {
+      if (!isDigit(character)) {
         throw new InvalidNegativeNumberException(line, startColumn);
       }
     }
 
     // integer part
-    if (c == '0') {
-      c = ++pos < length ? buffer[pos] : '\0';
+    if (character == '0') {
+      character = ++pos < length ? buffer[pos] : '\0';
 
-      if (isDigit(c)) {
+      if (isDigit(character)) {
         throw new InvalidLeadingZeroNumberException(line, startColumn);
       }
     } else {
       do {
-        c = ++pos < length ? buffer[pos] : '\0';
-      } while (isDigit(c));
+        character = ++pos < length ? buffer[pos] : '\0';
+      } while (isDigit(character));
     }
 
     // fraction
-    if (c == '.') {
+    if (character == '.') {
       int dotColumn = startColumn + pos - startIndex;
-      c = ++pos < length ? buffer[pos] : '\0';
+      character = ++pos < length ? buffer[pos] : '\0';
 
-      if (!isDigit(c)) {
+      if (!isDigit(character)) {
         throw new InvalidDecimalNumberException(line, dotColumn);
       }
 
       do {
-        c = ++pos < length ? buffer[pos] : '\0';
-      } while (isDigit(c));
+        character = ++pos < length ? buffer[pos] : '\0';
+      } while (isDigit(character));
     }
 
     // exponent
-    if (c == 'e' || c == 'E') {
+    if (character == 'e' || character == 'E') {
       int exponentColumn = startColumn + pos - startIndex;
-      c = ++pos < length ? buffer[pos] : '\0';
+      character = ++pos < length ? buffer[pos] : '\0';
 
-      if (c == '+' || c == '-') {
-        c = ++pos < length ? buffer[pos] : '\0';
+      if (character == '+' || character == '-') {
+        character = ++pos < length ? buffer[pos] : '\0';
       }
 
-      if (!isDigit(c)) {
+      if (!isDigit(character)) {
         throw new InvalidExponentNumberException(line, exponentColumn);
       }
 
       do {
-        c = ++pos < length ? buffer[pos] : '\0';
-      } while (isDigit(c));
+        character = ++pos < length ? buffer[pos] : '\0';
+      } while (isDigit(character));
     }
 
     int characterCount = pos - startIndex;
