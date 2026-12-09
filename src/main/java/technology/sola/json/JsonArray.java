@@ -139,6 +139,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    * @param index the index of the integer to return
    * @return the integer at the specified index
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
+   * @throws ArithmeticException if the value does not fit in an int
    */
   public int getInt(int index) {
     return get(index).asInt();
@@ -151,6 +152,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    * @param index the index of the integer to return
    * @return the integer at specified index or {@code null} if {@link JsonElementType#NULL}
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
+   * @throws ArithmeticException if the value does not fit in an int
    */
   @Nullable
   public Integer getIntOrNull(int index) {
@@ -198,7 +200,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param index the index of the double to return
    * @return the double at specified index
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   public double getDouble(int index) {
     return get(index).asDouble();
@@ -210,7 +212,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param index the index of the double to return
    * @return the double at specified index or {@code null} if {@link JsonElementType#NULL}
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   @Nullable
   public Double getDoubleOrNull(int index) {
@@ -228,7 +230,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param index the index of the float to return
    * @return the float at a specified index
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   public float getFloat(int index) {
     return get(index).asFloat();
@@ -240,7 +242,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param index the index of the float to return
    * @return the float at a specified index or {@code null} if {@link JsonElementType#NULL}
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   @Nullable
   public Float getFloatOrNull(int index) {

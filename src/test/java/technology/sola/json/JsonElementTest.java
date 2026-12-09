@@ -15,6 +15,54 @@ class JsonElementTest {
     assertThrows(JsonElementTypeException.class, JsonElement.NULL::asArray);
   }
 
+  @Nested
+  class numericAccessors {
+    @Test
+    void asDouble_whenLong_shouldReturnValue() {
+      assertEquals(5.0, new JsonElement(5L).asDouble());
+    }
+
+    @Test
+    void asFloat_whenLong_shouldReturnValue() {
+      assertEquals(5.0f, new JsonElement(5).asFloat());
+    }
+
+    @Test
+    void asDoubleAndAsFloat_whenNotNumber_shouldThrowException() {
+      assertThrows(JsonElementTypeException.class, () -> new JsonElement("5").asDouble());
+      assertThrows(JsonElementTypeException.class, () -> new JsonElement("5").asFloat());
+      assertThrows(JsonElementTypeException.class, JsonElement.NULL::asDouble);
+    }
+
+    @Test
+    void asInt_whenInRange_shouldReturnValue() {
+      assertEquals(Integer.MAX_VALUE, new JsonElement((long) Integer.MAX_VALUE).asInt());
+      assertEquals(Integer.MIN_VALUE, new JsonElement((long) Integer.MIN_VALUE).asInt());
+    }
+
+    @Test
+    void asInt_whenOverflow_shouldThrowException() {
+      assertThrows(ArithmeticException.class, () -> new JsonElement(Integer.MAX_VALUE + 1L).asInt());
+      assertThrows(ArithmeticException.class, () -> new JsonElement(Integer.MIN_VALUE - 1L).asInt());
+    }
+
+    @Test
+    void asInt_whenDouble_shouldThrowException() {
+      assertThrows(JsonElementTypeException.class, () -> new JsonElement(5.0).asInt());
+    }
+
+    @Test
+    void containerGetters_shouldUseNewRules() {
+      JsonObject jsonObject = new SolaJson().parse("{\"a\":5,\"big\":3000000000,\"arr\":[7,3000000000]}").asObject();
+
+      assertEquals(5.0, jsonObject.getDouble("a"));
+      assertEquals(5.0f, jsonObject.getFloat("a"));
+      assertThrows(ArithmeticException.class, () -> jsonObject.getInt("big"));
+      assertEquals(7.0, jsonObject.getArray("arr").getDouble(0));
+      assertThrows(ArithmeticException.class, () -> jsonObject.getArray("arr").getInt(1));
+    }
+  }
+
   @Test
   void whenPassingNull_shouldBeNull() {
     assertTrue(new JsonElement((Integer) null).isNull());
