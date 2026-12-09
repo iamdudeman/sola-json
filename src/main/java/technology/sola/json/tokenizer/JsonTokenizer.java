@@ -202,21 +202,76 @@ public class JsonTokenizer {
   }
 
   private Token tokenNumber() {
-    char[] characters = this.characters;
+    // These local fields save a lot of time from field lookups ('\0' is used past the end of the buffer)
+    char[] buffer = characters;
+    int length = buffer.length;
+    int line = this.line;
     int startColumn = column;
     int startIndex = textIndex;
+    int pos = startIndex;
+    char character = buffer[pos];
 
-    advanceNumber();
-    advanceFraction();
-    advanceExponent();
+    if (character == '-') {
+      character = ++pos < length ? buffer[pos] : '\0';
 
-    int characterCount = textIndex - startIndex;
-
-    if (characterCount == 1 && characters[startIndex] == '-') {
-      throw new InvalidNegativeNumberException(line, startColumn);
+      if (!isDigit(character)) {
+        throw new InvalidNegativeNumberException(line, startColumn);
+      }
     }
 
-    return new Token(TokenType.NUMBER, new String(characters, startIndex, characterCount), line, startColumn);
+    // integer part
+    if (character == '0') {
+      character = ++pos < length ? buffer[pos] : '\0';
+
+      if (isDigit(character)) {
+        throw new InvalidLeadingZeroNumberException(line, startColumn);
+      }
+    } else {
+      do {
+        character = ++pos < length ? buffer[pos] : '\0';
+      } while (isDigit(character));
+    }
+
+    // fraction
+    if (character == '.') {
+      int dotColumn = startColumn + pos - startIndex;
+      character = ++pos < length ? buffer[pos] : '\0';
+
+      if (!isDigit(character)) {
+        throw new InvalidDecimalNumberException(line, dotColumn);
+      }
+
+      do {
+        character = ++pos < length ? buffer[pos] : '\0';
+      } while (isDigit(character));
+    }
+
+    // exponent
+    if (character == 'e' || character == 'E') {
+      int exponentColumn = startColumn + pos - startIndex;
+      character = ++pos < length ? buffer[pos] : '\0';
+
+      if (character == '+' || character == '-') {
+        character = ++pos < length ? buffer[pos] : '\0';
+      }
+
+      if (!isDigit(character)) {
+        throw new InvalidExponentNumberException(line, exponentColumn);
+      }
+
+      do {
+        character = ++pos < length ? buffer[pos] : '\0';
+      } while (isDigit(character));
+    }
+
+    int characterCount = pos - startIndex;
+
+    // move to the last character of the number, then advance past it
+    textIndex = pos - 1;
+    column = startColumn + characterCount - 1;
+    advance();
+
+    return new Token(TokenType.NUMBER, new String(buffer, startIndex, characterCount), line, startColumn);
   }
 
   private int advanceEscapeCharacter(char[] buffer, int pos, StringBuilder stringBuilder) {
@@ -259,54 +314,6 @@ public class JsonTokenizer {
     return localPos;
   }
 
-  private void advanceNumber() {
-    int startColumn = column;
-    boolean hasLeadingZero = currentChar == '0';
-
-    advance();
-
-    while (isDigit(currentChar)) {
-      if (hasLeadingZero) {
-        throw new InvalidLeadingZeroNumberException(line, startColumn);
-      }
-
-      advance();
-    }
-  }
-
-  private void advanceFraction() {
-    int startColumn = column;
-    int startFraction = textIndex;
-
-    if (currentChar == '.') {
-      do {
-        advance();
-      } while (isDigit(currentChar));
-    }
-
-    if (textIndex - startFraction == 1) {
-      throw new InvalidDecimalNumberException(line, startColumn);
-    }
-  }
-
-  private void advanceExponent() {
-    if (currentChar == 'e' || currentChar == 'E') {
-      advance();
-
-      if (currentChar == '+' || currentChar == '-') {
-        advance();
-      }
-
-      if (!isDigit(currentChar)) {
-        throw new InvalidExponentNumberException(line, textIndex);
-      }
-
-      while (isDigit(currentChar)) {
-        advance();
-      }
-    }
-  }
-
   private void advance() {
     char[] characters = this.characters;
 
@@ -322,6 +329,7 @@ public class JsonTokenizer {
   }
 
   private boolean isDigit(char c) {
-    return c >= '0' && c <= '9';
+    // char subtraction wraps around for values below '0', so a single unsigned comparison covers both bounds
+    return (char) (c - '0') <= 9;
   }
 }
