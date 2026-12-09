@@ -1,16 +1,13 @@
 package technology.sola.json.tokenizer.exception;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.exception.SolaJsonErrorWithLineAndColumn;
+import technology.sola.json.exception.JsonParseException;
 
 /**
  * Exception thrown when an invalid number starts with a leading zero is found during tokenization.
  */
 @NullMarked
-public class InvalidLeadingZeroNumberException extends RuntimeException implements SolaJsonErrorWithLineAndColumn {
-  private transient final int line;
-  private transient final int column;
-
+public class InvalidLeadingZeroNumberException extends JsonParseException {
   /**
    * Creates a new instance of this exception.
    *
@@ -18,18 +15,6 @@ public class InvalidLeadingZeroNumberException extends RuntimeException implemen
    * @param column the column where the invalid character was found
    */
   public InvalidLeadingZeroNumberException(int line, int column) {
-    super("Negative number expected following '-' at [" + line + ":" + column + "]");
-    this.line = line;
-    this.column = column;
-  }
-
-  @Override
-  public int getLine() {
-    return line;
-  }
-
-  @Override
-  public int getColumn() {
-    return column;
+    super("Number starting at [" + line + ":" + column + "] must not have leading zeros", line, column);
   }
 }

@@ -1,16 +1,14 @@
 package technology.sola.json.tokenizer.exception;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.exception.SolaJsonErrorWithLineAndColumn;
+import technology.sola.json.exception.JsonParseException;
 
 /**
  * Exception for when an invalid character is found during tokenization.
  */
 @NullMarked
-public class InvalidCharacterException extends RuntimeException implements SolaJsonErrorWithLineAndColumn {
+public class InvalidCharacterException extends JsonParseException {
   private transient final char invalidCharacter;
-  private transient final int line;
-  private transient final int column;
 
   /**
    * Creates a new instance of this exception.
@@ -20,11 +18,9 @@ public class InvalidCharacterException extends RuntimeException implements SolaJ
    * @param column       column where the invalid character was found
    */
   public InvalidCharacterException(char invalidCharacter, int line, int column) {
-    super(String.format("Invalid character [%s] at [%s:%s]", invalidCharacter, line, column));
+    super(String.format("Invalid character [%s] at [%s:%s]", invalidCharacter, line, column), line, column);
 
     this.invalidCharacter = invalidCharacter;
-    this.line = line;
-    this.column = column;
   }
 
   /**
@@ -32,15 +28,5 @@ public class InvalidCharacterException extends RuntimeException implements SolaJ
    */
   public char getInvalidCharacter() {
     return invalidCharacter;
-  }
-
-  @Override
-  public int getLine() {
-    return line;
-  }
-
-  @Override
-  public int getColumn() {
-    return column;
   }
 }

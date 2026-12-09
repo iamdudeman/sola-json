@@ -1,7 +1,7 @@
 package technology.sola.json.parser.exception;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.exception.SolaJsonErrorWithLineAndColumn;
+import technology.sola.json.exception.JsonParseException;
 import technology.sola.json.tokenizer.Token;
 import technology.sola.json.tokenizer.TokenType;
 
@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
  * Exception thrown when invalid syntax is discovered during parsing.
  */
 @NullMarked
-public class InvalidSyntaxException extends RuntimeException implements SolaJsonErrorWithLineAndColumn {
+public class InvalidSyntaxException extends JsonParseException {
   private transient final Token actual;
   private transient final TokenType[] expected;
 
@@ -25,21 +25,13 @@ public class InvalidSyntaxException extends RuntimeException implements SolaJson
   public InvalidSyntaxException(Token actual, TokenType... expected) {
     super(
       String.format("Expected [%s] but received [%s] at [%s:%s]",
-        formatExpectedTokens(expected), actual.type().name(), actual.line(), actual.column())
+        formatExpectedTokens(expected), actual.type().name(), actual.line(), actual.column()),
+      actual.line(),
+      actual.column()
     );
 
     this.actual = actual;
     this.expected = expected;
-  }
-
-  @Override
-  public int getLine() {
-    return actual.line();
-  }
-
-  @Override
-  public int getColumn() {
-    return actual.column();
   }
 
   /**

@@ -1,15 +1,13 @@
 package technology.sola.json.tokenizer.exception;
 
-import technology.sola.json.exception.SolaJsonErrorWithLineAndColumn;
+import technology.sola.json.exception.JsonParseException;
 
 /**
  * Exception for when an invalid keyword is found during tokenization.
  */
-public class InvalidKeywordException extends RuntimeException implements SolaJsonErrorWithLineAndColumn {
+public class InvalidKeywordException extends JsonParseException {
   private transient final String expected;
   private transient final String actual;
-  private transient final int line;
-  private transient final int column;
 
   /**
    * Creates a new instance of this exception.
@@ -21,21 +19,9 @@ public class InvalidKeywordException extends RuntimeException implements SolaJso
    * @param column      column where the invalid character was found
    */
   public InvalidKeywordException(String keyword, String current, char invalidChar, int line, int column) {
-    super("Expected keyword [" + keyword + "] but received [" + current + invalidChar + "] at [" + line + ":" + column + "]");
+    super("Expected keyword [" + keyword + "] but received [" + current + invalidChar + "] at [" + line + ":" + column + "]", line, column);
     this.expected = keyword;
     this.actual = current + invalidChar;
-    this.line = line;
-    this.column = column;
-  }
-
-  @Override
-  public int getLine() {
-    return line;
-  }
-
-  @Override
-  public int getColumn() {
-    return column;
   }
 
   /**
