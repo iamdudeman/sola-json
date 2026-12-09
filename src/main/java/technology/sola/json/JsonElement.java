@@ -133,10 +133,11 @@ public class JsonElement {
    * {@link JsonElementTypeException}.
    *
    * @return value as int
+   * @throws ArithmeticException if the value does not fit in an int
    */
   public int asInt() {
     assertType(JsonElementType.LONG);
-    return ((Number) this.value).intValue();
+    return Math.toIntExact(((Number) this.value).longValue());
   }
 
   /**
@@ -151,24 +152,26 @@ public class JsonElement {
   }
 
   /**
-   * Returns this JsonElement's value as a float if its type is {@link JsonElementType#DOUBLE} or else throws
-   * {@link JsonElementTypeException}.
+   * Returns this JsonElement's value as a float if its type is {@link JsonElementType#DOUBLE} or
+   * {@link JsonElementType#LONG} or else throws {@link JsonElementTypeException}. Large {@code LONG} values may lose
+   * precision.
    *
    * @return value as float
    */
   public float asFloat() {
-    assertType(JsonElementType.DOUBLE);
+    assertNumberType();
     return ((Number) this.value).floatValue();
   }
 
   /**
-   * Returns this JsonElement's value as a double if its type is {@link JsonElementType#DOUBLE} or else throws
-   * {@link JsonElementTypeException}.
+   * Returns this JsonElement's value as a double if its type is {@link JsonElementType#DOUBLE} or
+   * {@link JsonElementType#LONG} or else throws {@link JsonElementTypeException}. {@code LONG} values larger in
+   * magnitude than 2<sup>53</sup> may lose precision.
    *
    * @return value as double
    */
   public double asDouble() {
-    assertType(JsonElementType.DOUBLE);
+    assertNumberType();
     return ((Number) this.value).doubleValue();
   }
 
@@ -289,6 +292,12 @@ public class JsonElement {
     };
 
     return 31 * type.ordinal() + valueHash;
+  }
+
+  private void assertNumberType() {
+    if (type != JsonElementType.DOUBLE && type != JsonElementType.LONG) {
+      throw new JsonElementTypeException(JsonElementType.DOUBLE, type);
+    }
   }
 
   private void assertType(JsonElementType assertionType) {

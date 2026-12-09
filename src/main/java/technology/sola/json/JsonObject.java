@@ -191,7 +191,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    *
    * @param key the key of the double to be returned
    * @return the double to which the specified key is mapped
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   public double getDouble(String key) {
     return get(key).asDouble();
@@ -203,7 +203,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the double to be returned
    * @param defaultValue the default value to return if the key is missing
    * @return the double to which the specified key is mapped
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   public double getDouble(String key, double defaultValue) {
     var value = get(key);
@@ -221,7 +221,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    *
    * @param key the key of the double to be returned
    * @return the double to which the specified key is mapped or null if the key is missing or if the value is {@link JsonElementType#NULL}
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   @Nullable
   public Double getDoubleOrNull(String key) {
@@ -239,7 +239,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    *
    * @param key the key of the float to be returned
    * @return the float to which the specified key is mapped
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   public float getFloat(String key) {
     return get(key).asFloat();
@@ -251,7 +251,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the float to be returned
    * @param defaultValue the default value to return if the key is missing
    * @return the float to which the specified key is mapped
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   public float getFloat(String key, float defaultValue) {
     var value = get(key);
@@ -269,7 +269,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    *
    * @param key the key of the float to be returned
    * @return the float to which the specified key is mapped or null if the key is missing or if the value is {@link JsonElementType#NULL}
-   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
   @Nullable
   public Float getFloatOrNull(String key) {
@@ -288,6 +288,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the integer to be returned
    * @return the integer to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
+   * @throws ArithmeticException if the value does not fit in an int
    */
   public int getInt(String key) {
     return get(key).asInt();
@@ -300,6 +301,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param defaultValue the default value to return if the key is missing
    * @return the integer to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
+   * @throws ArithmeticException if the value does not fit in an int
    */
   public int getInt(String key, int defaultValue) {
     var value = get(key);
@@ -318,6 +320,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the integer to be returned
    * @return the integer to which the specified key is mapped or null if the key is missing or if the value is {@link JsonElementType#NULL}
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
+   * @throws ArithmeticException if the value does not fit in an int
    */
   @Nullable
   public Integer getIntOrNull(String key) {
