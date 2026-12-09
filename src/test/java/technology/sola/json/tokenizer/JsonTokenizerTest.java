@@ -373,6 +373,7 @@ class JsonTokenizerTest {
         );
         assertEquals(1, exception.getLine());
         assertEquals(2, exception.getColumn());
+        assertEquals("Number starting at [1:2] must not have leading zeros", exception.getMessage());
       }
 
       @Test

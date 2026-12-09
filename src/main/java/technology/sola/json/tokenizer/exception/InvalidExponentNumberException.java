@@ -1,16 +1,13 @@
 package technology.sola.json.tokenizer.exception;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.exception.SolaJsonErrorWithLineAndColumn;
+import technology.sola.json.exception.JsonParseException;
 
 /**
  * Exception thrown when an invalid exponential number is found during tokenization.
  */
 @NullMarked
-public class InvalidExponentNumberException extends RuntimeException implements SolaJsonErrorWithLineAndColumn {
-  private transient final int line;
-  private transient final int column;
-
+public class InvalidExponentNumberException extends JsonParseException {
   /**
    * Creates a new instance of this exception.
    *
@@ -18,18 +15,6 @@ public class InvalidExponentNumberException extends RuntimeException implements 
    * @param column the column where the invalid character was found
    */
   public InvalidExponentNumberException(int line, int column) {
-    super("Number following exponential form expected starting at [" + line + ":" + column + "]");
-    this.line = line;
-    this.column = column;
-  }
-
-  @Override
-  public int getLine() {
-    return line;
-  }
-
-  @Override
-  public int getColumn() {
-    return column;
+    super("Number following exponential form expected starting at [" + line + ":" + column + "]", line, column);
   }
 }

@@ -7,7 +7,7 @@ import technology.sola.json.JsonElementType;
  * Exception thrown when {@link technology.sola.json.JsonElement} is used unexpectedly.
  */
 @NullMarked
-public class JsonElementTypeException extends RuntimeException {
+public class JsonElementTypeException extends SolaJsonException {
   /**
    * Creates a new instance of this exception.
    *
