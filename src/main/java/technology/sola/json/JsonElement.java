@@ -6,6 +6,8 @@ import technology.sola.json.exception.JsonElementTypeException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
+import java.util.Objects;
+
 /**
  * JsonElement represents any valid JSON value. Valid JSON values include {@link JsonObject}, {@link JsonArray}, string,
  * number, true, false, and null.
@@ -239,6 +241,54 @@ public class JsonElement {
     );
 
     return jsonSerializer.serialize(this);
+  }
+
+  /**
+   * Compares this JsonElement to another object for equality. Two JsonElements are equal if they have the same
+   * {@link JsonElementType} and equal values. Values are compared as follows:
+   * <ul>
+   *   <li>{@link JsonElementType#LONG} values are compared numerically, so an element created from an {@code Integer}
+   *   equals one created from a {@code Long} with the same value</li>
+   *   <li>{@link JsonElementType#DOUBLE} values are compared by their {@code double} value using {@link Double#equals}
+   *   semantics, so an element created from a {@code Float} equals one created from a {@code Double} only when the
+   *   float widens to exactly that double</li>
+   *   <li>{@link JsonObject} values are compared as maps (member order does not matter) and {@link JsonArray} values
+   *   are compared as lists (element order matters), recursively</li>
+   * </ul>
+   * A {@link JsonElementType#LONG} element is never equal to a {@link JsonElementType#DOUBLE} element, even if they
+   * represent the same number.
+   *
+   * @param other the object to compare to
+   * @return true if the objects are equal
+   */
+  @Override
+  public boolean equals(@Nullable Object other) {
+    if (this == other) {
+      return true;
+    }
+
+    if (!(other instanceof JsonElement otherJsonElement) || type != otherJsonElement.type) {
+      return false;
+    }
+
+    return switch (type) {
+      case NULL -> true;
+      case LONG -> ((Number) value).longValue() == ((Number) otherJsonElement.value).longValue();
+      case DOUBLE -> Double.compare(((Number) value).doubleValue(), ((Number) otherJsonElement.value).doubleValue()) == 0;
+      default -> Objects.equals(value, otherJsonElement.value);
+    };
+  }
+
+  @Override
+  public int hashCode() {
+    int valueHash = switch (type) {
+      case NULL -> 0;
+      case LONG -> Long.hashCode(((Number) value).longValue());
+      case DOUBLE -> Double.hashCode(((Number) value).doubleValue());
+      default -> Objects.hashCode(value);
+    };
+
+    return 31 * type.ordinal() + valueHash;
   }
 
   private void assertType(JsonElementType assertionType) {
