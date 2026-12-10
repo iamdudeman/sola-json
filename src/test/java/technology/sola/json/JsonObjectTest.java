@@ -3,6 +3,9 @@ package technology.sola.json;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+import technology.sola.json.exception.JsonMissingKeyException;
+import technology.sola.json.exception.SolaJsonException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -208,6 +211,41 @@ class JsonObjectTest {
       assertTrue(result.isNull("nullFloat"));
       assertTrue(result.isNull("nullDouble"));
       assertTrue(result.isNull("nullBoolean"));
+    }
+  }
+
+  @Nested
+  class missingKey {
+    @Test
+    void requiredGetters_shouldThrowJsonMissingKeyExceptionWithKey() {
+      root.put(TEST_KEY, 1);
+
+      Executable[] getters = {
+        () -> root.getObject(TEST_MISSING_KEY),
+        () -> root.getArray(TEST_MISSING_KEY),
+        () -> root.getString(TEST_MISSING_KEY),
+        () -> root.getDouble(TEST_MISSING_KEY),
+        () -> root.getFloat(TEST_MISSING_KEY),
+        () -> root.getInt(TEST_MISSING_KEY),
+        () -> root.getLong(TEST_MISSING_KEY),
+        () -> root.getBoolean(TEST_MISSING_KEY),
+        () -> root.isNull(TEST_MISSING_KEY),
+      };
+
+      for (Executable getter : getters) {
+        JsonMissingKeyException exception = assertThrows(JsonMissingKeyException.class, getter);
+
+        assertEquals(TEST_MISSING_KEY, exception.getKey());
+        assertTrue(exception.getMessage().contains(TEST_MISSING_KEY));
+        assertInstanceOf(SolaJsonException.class, exception);
+      }
+    }
+
+    @Test
+    void isNull_shouldReturnFalseForPresentNonNullValue() {
+      root.put(TEST_KEY, 1);
+
+      assertFalse(root.isNull(TEST_KEY));
     }
   }
 
