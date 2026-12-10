@@ -121,7 +121,7 @@ TRUE       := true
 ### Rules
 
 ```
-<root>    := <object> | <array>
+<root>    := <value>
 <object>  := L_CURLY (<pair> (COMMA <pair>)*)? R_BRACKET
 <array>   := L_BRACKET (<value> (COMMA <value>)*)? R_BRACKET
 <pair>    := STRING COLON <value>

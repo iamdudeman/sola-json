@@ -250,7 +250,7 @@ class JsonObjectTest {
   }
 
   @Nested
-  class merge {
+  class deepMerge {
     @Test
     void shouldHaveUniqueKeysFromBothObjects() {
       JsonObject objectOne = new JsonObject();
@@ -259,7 +259,7 @@ class JsonObjectTest {
       JsonObject objectTwo = new JsonObject();
       objectTwo.put("test2", 2);
 
-      JsonObject result = objectOne.merge(objectTwo);
+      JsonObject result = objectOne.deepMerge(objectTwo);
 
       assertEquals(1, result.getInt("test"));
       assertEquals(2, result.getInt("test2"));
@@ -272,8 +272,8 @@ class JsonObjectTest {
       JsonObject objectTwo = new JsonObject();
       objectTwo.put("test", 2);
 
-      assertEquals(2, objectOne.merge(objectTwo).getInt("test"));
-      assertEquals(1, objectTwo.merge(objectOne).getInt("test"));
+      assertEquals(2, objectOne.deepMerge(objectTwo).getInt("test"));
+      assertEquals(1, objectTwo.deepMerge(objectOne).getInt("test"));
     }
 
     @Test
@@ -288,8 +288,8 @@ class JsonObjectTest {
       objectTwo.put("test", objectTwoNested);
       objectTwoNested.put("test", 2);
 
-      assertEquals(2, objectOne.merge(objectTwo).getObject("test").getInt("test"));
-      assertEquals(1, objectTwo.merge(objectOne).getObject("test").getInt("test"));
+      assertEquals(2, objectOne.deepMerge(objectTwo).getObject("test").getInt("test"));
+      assertEquals(1, objectTwo.deepMerge(objectOne).getObject("test").getInt("test"));
     }
   }
 }

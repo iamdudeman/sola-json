@@ -32,27 +32,18 @@ public class JsonParser {
   }
 
   /**
-   * Parses using the provided {@link JsonTokenizer}.
+   * Parses using the provided {@link JsonTokenizer}. The root may be any JSON value, as allowed by RFC 8259.
    *
    * @return the root {@link JsonElement}
    */
   public JsonElement parse() {
-    JsonElement node = ruleRoot();
+    JsonElement node = ruleValue();
 
     if (currentToken.type() != TokenType.EOF) {
       throw new InvalidSyntaxException(currentToken, TokenType.EOF);
     }
 
     return node;
-  }
-
-  private JsonElement ruleRoot() {
-    return switch (currentToken.type()) {
-      case L_BRACKET -> new JsonElement(ruleArray());
-      case L_CURLY -> new JsonElement(ruleObject());
-      default ->
-        throw new InvalidSyntaxException(currentToken, TokenType.L_BRACKET, TokenType.L_CURLY);
-    };
   }
 
   private JsonObject ruleObject() {

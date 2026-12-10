@@ -652,7 +652,8 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Merges this {@link JsonObject} with another resulting in a new {@code JsonObject}.
+   * Deep merges this {@link JsonObject} with another resulting in a new {@code JsonObject}. Neither object is modified.
+   * This is unrelated to {@link java.util.Map#merge}.
    * <ol>
    *   <li>If the key in both and each value is an object, then it will recursively merge and add to the result</li>
    *   <li>If the key in both and each value is not an object, a value from the right is added to the result</li>
@@ -664,7 +665,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param other the object to merge with
    * @return a new {@code JsonObject} with merged properties
    */
-  public JsonObject merge(JsonObject other) {
+  public JsonObject deepMerge(JsonObject other) {
     JsonObject result = new JsonObject();
 
     forEach((key, value) -> {
@@ -676,7 +677,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
       } else {
         // nested merge if value in both is an object
         if (value.getType() == JsonElementType.JSON_OBJECT && otherValue.getType() == JsonElementType.JSON_OBJECT) {
-          result.put(key, value.asObject().merge(otherValue.asObject()));
+          result.put(key, value.asObject().deepMerge(otherValue.asObject()));
         } else {
           result.put(key, otherValue);
         }
