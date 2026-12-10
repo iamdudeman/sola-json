@@ -3,6 +3,7 @@ package technology.sola.json;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import technology.sola.json.exception.JsonElementTypeException;
+import technology.sola.json.exception.JsonNonFiniteNumberException;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -168,6 +169,40 @@ class JsonElementTest {
       set.add(new JsonElement(1L));
 
       assertEquals(2, set.size());
+    }
+  }
+
+  @Nested
+  class nonFiniteNumbers {
+    @Test
+    void doubleConstructor_shouldRejectNaNAndInfinity() {
+      for (double value : new double[] { Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY }) {
+        JsonNonFiniteNumberException exception = assertThrows(JsonNonFiniteNumberException.class, () -> new JsonElement(value));
+
+        assertEquals(Double.doubleToLongBits(value), Double.doubleToLongBits(exception.getValue()));
+      }
+    }
+
+    @Test
+    void floatConstructor_shouldRejectNaNAndInfinity() {
+      for (float value : new float[] { Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY }) {
+        assertThrows(JsonNonFiniteNumberException.class, () -> new JsonElement(value));
+      }
+    }
+
+    @Test
+    void containerSetters_shouldRejectNonFiniteValues() {
+      assertThrows(JsonNonFiniteNumberException.class, () -> new JsonObject().put("key", Double.NaN));
+      assertThrows(JsonNonFiniteNumberException.class, () -> new JsonObject().put("key", Float.valueOf(Float.POSITIVE_INFINITY)));
+      assertThrows(JsonNonFiniteNumberException.class, () -> new JsonArray().add(Double.NEGATIVE_INFINITY));
+      assertThrows(JsonNonFiniteNumberException.class, () -> new JsonArray().add(Float.valueOf(Float.NaN)));
+    }
+
+    @Test
+    void finiteExtremes_shouldBeAccepted() {
+      assertEquals(Double.MAX_VALUE, new JsonElement(Double.MAX_VALUE).asDouble());
+      assertEquals(-Double.MAX_VALUE, new JsonElement(-Double.MAX_VALUE).asDouble());
+      assertEquals(Double.MIN_VALUE, new JsonElement(Double.MIN_VALUE).asDouble());
     }
   }
 }

@@ -3,6 +3,7 @@ package technology.sola.json;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
+import technology.sola.json.exception.JsonNonFiniteNumberException;
 import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
@@ -562,6 +563,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key to associate the double with
    * @param value the double to associate
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonObject put(String key, double value) {
     put(key, new JsonElement(value));
@@ -575,6 +577,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key   the key to associate the double with
    * @param value the double to associate
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonObject put(String key, @Nullable Double value) {
     put(key, value == null ? JsonElement.NULL : new JsonElement(value));
@@ -588,6 +591,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key to associate the float with
    * @param value the float to associate
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonObject put(String key, float value) {
     put(key, new JsonElement(value));
@@ -601,6 +605,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key   the key to associate the float with
    * @param value the float to associate
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonObject put(String key, @Nullable Float value) {
     put(key, value == null ? JsonElement.NULL : new JsonElement(value));

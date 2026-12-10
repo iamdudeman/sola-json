@@ -3,6 +3,7 @@ package technology.sola.json;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
+import technology.sola.json.exception.JsonNonFiniteNumberException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
@@ -399,6 +400,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param value the float to append
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonArray add(float value) {
     add(new JsonElement(value));
@@ -412,6 +414,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param value the float to append
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonArray add(@Nullable Float value) {
     add(value == null ? JsonElement.NULL : new JsonElement(value));
@@ -424,6 +427,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param value the double to append
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonArray add(double value) {
     add(new JsonElement(value));
@@ -437,6 +441,7 @@ public class JsonArray extends ArrayList<JsonElement> {
    *
    * @param value the double to append
    * @return this
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonArray add(@Nullable Double value) {
     add(value == null ? JsonElement.NULL : new JsonElement(value));

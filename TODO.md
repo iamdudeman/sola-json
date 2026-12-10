@@ -2,13 +2,12 @@
 
 ## Public API (priority order)
 
-1. Reject or handle `NaN`/`Infinity` doubles, which currently serialize to invalid JSON
-2. Add `SolaJson#stringify(JsonElement)` so top-level primitives can round-trip
-3. Stop exporting `tokenizer`/`parser` internals from `module-info` (move exceptions to an exported package)
-4. Address `JsonObject#put(String, JsonElement)` returning the previous value instead of `this` (add a chaining `set`/`with`, or document it)
-5. Rename `JsonObject#merge(JsonObject)` (e.g. `deepMerge`) to avoid confusion with `Map#merge`
-6. Fix `getX(key, default)` Javadoc to mention the default is also returned for JSON `null`
-7. Use or remove `JsonMapper#getObjectClass()`
+1. Add `SolaJson#stringify(JsonElement)` so top-level primitives can round-trip
+2. Stop exporting `tokenizer`/`parser` internals from `module-info` (move exceptions to an exported package)
+3. Address `JsonObject#put(String, JsonElement)` returning the previous value instead of `this` (add a chaining `set`/`with`, or document it)
+4. Rename `JsonObject#merge(JsonObject)` (e.g. `deepMerge`) to avoid confusion with `Map#merge`
+5. Fix `getX(key, default)` Javadoc to mention the default is also returned for JSON `null`
+6. Use or remove `JsonMapper#getObjectClass()`
 
 ## Convenience methods (priority order)
 

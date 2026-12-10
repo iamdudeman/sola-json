@@ -3,6 +3,7 @@ package technology.sola.json;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
+import technology.sola.json.exception.JsonNonFiniteNumberException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
@@ -56,8 +57,13 @@ public class JsonElement {
    * if null.
    *
    * @param value the value of the JsonElement
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonElement(@Nullable Float value) {
+    if (value != null && !Float.isFinite(value)) {
+      throw new JsonNonFiniteNumberException(value);
+    }
+
     type = value == null ? JsonElementType.NULL : JsonElementType.DOUBLE;
     this.value = value;
   }
@@ -67,8 +73,13 @@ public class JsonElement {
    * if null.
    *
    * @param value the value of the JsonElement
+   * @throws JsonNonFiniteNumberException if value is {@code NaN} or infinite
    */
   public JsonElement(@Nullable Double value) {
+    if (value != null && !Double.isFinite(value)) {
+      throw new JsonNonFiniteNumberException(value);
+    }
+
     type = value == null ? JsonElementType.NULL : JsonElementType.DOUBLE;
     this.value = value;
   }
