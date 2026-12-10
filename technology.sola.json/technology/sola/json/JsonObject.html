@@ -465,6 +465,7 @@ loadScripts(document, 'script');</script>
 <dd>the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -513,6 +514,7 @@ loadScripts(document, 'script');</script>
 <dd>the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -561,6 +563,7 @@ loadScripts(document, 'script');</script>
 <dd>the string to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#STRING"><code>JsonElementType.STRING</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -609,6 +612,7 @@ loadScripts(document, 'script');</script>
 <dd>the double to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#DOUBLE"><code>JsonElementType.DOUBLE</code></a> or <a href="JsonElementType.html#LONG"><code>JsonElementType.LONG</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -657,6 +661,7 @@ loadScripts(document, 'script');</script>
 <dd>the float to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#DOUBLE"><code>JsonElementType.DOUBLE</code></a> or <a href="JsonElementType.html#LONG"><code>JsonElementType.LONG</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -706,6 +711,7 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#LONG"><code>JsonElementType.LONG</code></a></dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html" title="class or interface in java.lang" class="external-link">ArithmeticException</a></code> - if the value does not fit in an int</dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -756,6 +762,7 @@ loadScripts(document, 'script');</script>
 <dd>the long to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#LONG"><code>JsonElementType.LONG</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -804,6 +811,7 @@ loadScripts(document, 'script');</script>
 <dd>the boolean to which the specified key is mapped</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#BOOLEAN"><code>JsonElementType.BOOLEAN</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
@@ -850,6 +858,8 @@ loadScripts(document, 'script');</script>
 <dd><code>key</code> - the key to be checked</dd>
 <dt>Returns:</dt>
 <dd>true if <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> is at a specified key</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
 </dl>
 </section>
 </li>
