@@ -2,12 +2,10 @@
 
 ## Public API (priority order)
 
-1. Add `SolaJson#stringify(JsonElement)` so top-level primitives can round-trip
-2. Stop exporting `tokenizer`/`parser` internals from `module-info` (move exceptions to an exported package)
-3. Address `JsonObject#put(String, JsonElement)` returning the previous value instead of `this` (add a chaining `set`/`with`, or document it)
-4. Rename `JsonObject#merge(JsonObject)` (e.g. `deepMerge`) to avoid confusion with `Map#merge`
-5. Fix `getX(key, default)` Javadoc to mention the default is also returned for JSON `null`
-6. Use or remove `JsonMapper#getObjectClass()`
+1. Stop exporting `tokenizer`/`parser` internals from `module-info` (move exceptions to an exported package)
+2. Address `JsonObject#put(String, JsonElement)` returning the previous value instead of `this` (add a chaining `set`/`with`, or document it)
+3. Fix `getX(key, default)` Javadoc to mention the default is also returned for JSON `null`
+4. Use or remove `JsonMapper#getObjectClass()`
 
 ## Convenience methods (priority order)
 

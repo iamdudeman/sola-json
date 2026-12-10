@@ -24,6 +24,43 @@ class SolaJsonTest {
     solaJsonWithSpaces = new SolaJson(new JsonSerializerConfig(2));
   }
 
+  @Nested
+  class stringifyJsonElement {
+    @Test
+    void primitives_shouldRoundTrip() {
+      List<JsonElement> elements = List.of(
+        new JsonElement("te\"st\n"),
+        new JsonElement(42L),
+        new JsonElement(-1.25),
+        JsonElement.TRUE,
+        JsonElement.FALSE,
+        JsonElement.NULL
+      );
+
+      for (JsonElement element : elements) {
+        String json = solaJson.stringify(element);
+
+        assertEquals(element, solaJson.parse(json), json);
+      }
+    }
+
+    @Test
+    void primitives_shouldSerializeAsJsonLiterals() {
+      assertEquals("\"test\"", solaJson.stringify(new JsonElement("test")));
+      assertEquals("42", solaJson.stringify(new JsonElement(42)));
+      assertEquals("true", solaJson.stringify(JsonElement.TRUE));
+      assertEquals("null", solaJson.stringify(JsonElement.NULL));
+    }
+
+    @Test
+    void containers_shouldMatchContainerOverloads() {
+      JsonObject jsonObject = new JsonObject().put("a", new JsonArray().add(1).add("b"));
+
+      assertEquals(solaJsonWithSpaces.stringify(jsonObject), solaJsonWithSpaces.stringify(new JsonElement(jsonObject)));
+      assertEquals(jsonObject, solaJson.parse(solaJson.stringify(new JsonElement(jsonObject))).asObject());
+    }
+  }
+
   /**
    * This test suite verifies parser functionality using test files from [JSON.org](https://www.json.org/JSON_checker/).
    */

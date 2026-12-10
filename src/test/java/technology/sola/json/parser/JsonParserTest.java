@@ -17,14 +17,33 @@ import static org.junit.jupiter.api.Assertions.*;
 class JsonParserTest {
   @Test
   void whenInvalidRoot_shouldThrowException() {
-    String input = " \"test\" ";
+    String input = " : ";
 
     InvalidSyntaxException invalidSyntaxException = assertThrows(InvalidSyntaxException.class, () -> parse(input));
     assertEquals(2, invalidSyntaxException.getColumn());
-    assertEquals(TokenType.STRING, invalidSyntaxException.getActual());
+    assertEquals(TokenType.COLON, invalidSyntaxException.getActual());
     var expectedList = List.of(invalidSyntaxException.getExpected());
     assertTrue(expectedList.contains(TokenType.L_BRACKET));
     assertTrue(expectedList.contains(TokenType.L_CURLY));
+    assertTrue(expectedList.contains(TokenType.STRING));
+  }
+
+  @Test
+  void whenPrimitiveRoot_shouldParse() {
+    assertEquals(new JsonElement("test"), parse(" \"test\" "));
+    assertEquals(new JsonElement(12L), parse("12"));
+    assertEquals(new JsonElement(-1.5), parse("-1.5"));
+    assertEquals(JsonElement.TRUE, parse("true"));
+    assertEquals(JsonElement.FALSE, parse("false"));
+    assertEquals(JsonElement.NULL, parse("null"));
+  }
+
+  @Test
+  void whenPrimitiveRootFollowedByMore_shouldThrowException() {
+    InvalidSyntaxException invalidSyntaxException = assertThrows(InvalidSyntaxException.class, () -> parse("1 2"));
+
+    assertEquals(TokenType.NUMBER, invalidSyntaxException.getActual());
+    assertArrayEquals(new TokenType[] { TokenType.EOF }, invalidSyntaxException.getExpected());
   }
 
   @Test

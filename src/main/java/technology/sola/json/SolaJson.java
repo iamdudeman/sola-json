@@ -33,7 +33,7 @@ public class SolaJson {
   }
 
   /**
-   * Parses a JSON string into a {@link JsonElement}.
+   * Parses a JSON string into a {@link JsonElement}. The root may be any JSON value, not only an object or array.
    *
    * @param jsonString the JSON string to parse
    * @return the parsed {@code JsonElement}
@@ -67,6 +67,17 @@ public class SolaJson {
    */
   public <T> List<T> parseList(String jsonString, JsonMapper<T> jsonMapper) {
     return jsonMapper.toList(parse(jsonString).asArray());
+  }
+
+  /**
+   * Serializes a {@link JsonElement} of any type, including strings, numbers, booleans and null. The result can be
+   * parsed back with {@link #parse(String)}.
+   *
+   * @param jsonElement the {@code JsonElement} to serialize
+   * @return serialized JSON string
+   */
+  public String stringify(JsonElement jsonElement) {
+    return jsonSerializer.serialize(jsonElement);
   }
 
   /**
