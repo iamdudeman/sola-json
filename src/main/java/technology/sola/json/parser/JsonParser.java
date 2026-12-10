@@ -5,6 +5,7 @@ import technology.sola.json.JsonArray;
 import technology.sola.json.JsonElement;
 import technology.sola.json.JsonObject;
 import technology.sola.json.parser.exception.InvalidSyntaxException;
+import technology.sola.json.parser.exception.NumberOutOfRangeException;
 import technology.sola.json.tokenizer.Token;
 import technology.sola.json.tokenizer.TokenType;
 import technology.sola.json.tokenizer.JsonTokenizer;
@@ -121,10 +122,11 @@ public class JsonParser {
       }
       case STRING -> new JsonElement(eat(TokenType.STRING).value());
       case NUMBER -> {
-        String value = eat(TokenType.NUMBER).value();
+        Token token = eat(TokenType.NUMBER);
+        String value = token.value();
 
         yield isDecimalNumber(value)
-          ? new JsonElement(Double.parseDouble(value))
+          ? new JsonElement(parseFiniteDouble(token, value))
           : new JsonElement(Long.parseLong(value));
       }
       default -> throw new InvalidSyntaxException(
@@ -132,6 +134,17 @@ public class JsonParser {
         TokenType.L_BRACKET, TokenType.L_CURLY, TokenType.TRUE, TokenType.FALSE, TokenType.NULL, TokenType.STRING, TokenType.NUMBER
       );
     };
+  }
+
+  private static double parseFiniteDouble(Token token, String value) {
+    double parsed = Double.parseDouble(value);
+
+    // the tokenizer only produces valid JSON numbers, so the only non-finite result is overflow to infinity
+    if (Double.isInfinite(parsed)) {
+      throw new NumberOutOfRangeException(value, token.line(), token.column());
+    }
+
+    return parsed;
   }
 
   private static boolean isDecimalNumber(String value) {

@@ -6,6 +6,7 @@ import technology.sola.json.JsonArray;
 import technology.sola.json.JsonElement;
 import technology.sola.json.JsonObject;
 import technology.sola.json.parser.exception.InvalidSyntaxException;
+import technology.sola.json.parser.exception.NumberOutOfRangeException;
 import technology.sola.json.tokenizer.TokenType;
 import technology.sola.json.tokenizer.JsonTokenizer;
 
@@ -160,6 +161,28 @@ class JsonParserTest {
         assertTrue(result.isNull(5));
         assertEquals(-2.3e2f, result.getFloat(6));
       }
+    }
+  }
+
+  @Nested
+  class numberOutOfRange {
+    @Test
+    void whenDoubleOverflows_shouldThrowWithLineAndColumn() {
+      NumberOutOfRangeException exception = assertThrows(NumberOutOfRangeException.class, () -> parse("{\n  \"a\": -1e400\n}"));
+
+      assertEquals("-1e400", exception.getValue());
+      assertEquals(2, exception.getLine());
+      assertEquals(8, exception.getColumn());
+    }
+
+    @Test
+    void whenDoubleUnderflows_shouldParseAsZero() {
+      assertEquals(0.0, parse("[1e-400]").asArray().getDouble(0));
+    }
+
+    @Test
+    void whenDoubleIsLarge_shouldParse() {
+      assertEquals(1e308, parse("[1e308]").asArray().getDouble(0));
     }
   }
 
