@@ -3,6 +3,7 @@ package technology.sola.json;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
+import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
@@ -48,9 +49,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the {@link JsonObject} to be returned
    * @return the {@link JsonObject} to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_OBJECT}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public JsonObject getObject(String key) {
-    return get(key).asObject();
+    return getRequired(key).asObject();
   }
 
   /**
@@ -96,9 +98,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the {@link JsonArray} to be returned
    * @return the {@link JsonArray} to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_ARRAY}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public JsonArray getArray(String key) {
-    return get(key).asArray();
+    return getRequired(key).asArray();
   }
 
   /**
@@ -144,9 +147,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the string to be returned
    * @return the string to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#STRING}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public String getString(String key) {
-    return get(key).asString();
+    return getRequired(key).asString();
   }
 
   /**
@@ -192,9 +196,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the double to be returned
    * @return the double to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public double getDouble(String key) {
-    return get(key).asDouble();
+    return getRequired(key).asDouble();
   }
 
   /**
@@ -240,9 +245,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the float to be returned
    * @return the float to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public float getFloat(String key) {
-    return get(key).asFloat();
+    return getRequired(key).asFloat();
   }
 
   /**
@@ -289,9 +295,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @return the integer to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
    * @throws ArithmeticException if the value does not fit in an int
+   * @throws JsonMissingKeyException if the key is not present
    */
   public int getInt(String key) {
-    return get(key).asInt();
+    return getRequired(key).asInt();
   }
 
   /**
@@ -339,9 +346,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the long to be returned
    * @return the long to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public long getLong(String key) {
-    return get(key).asLong();
+    return getRequired(key).asLong();
   }
 
   /**
@@ -387,9 +395,10 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @param key the key of the boolean to be returned
    * @return the boolean to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#BOOLEAN}
+   * @throws JsonMissingKeyException if the key is not present
    */
   public boolean getBoolean(String key) {
-    return get(key).asBoolean();
+    return getRequired(key).asBoolean();
   }
 
   /**
@@ -434,9 +443,20 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    *
    * @param key the key to be checked
    * @return true if {@link JsonElementType#NULL} is at a specified key
+   * @throws JsonMissingKeyException if the key is not present
    */
   public boolean isNull(String key) {
-    return get(key).isNull();
+    return getRequired(key).isNull();
+  }
+
+  private JsonElement getRequired(String key) {
+    JsonElement value = get(key);
+
+    if (value == null) {
+      throw new JsonMissingKeyException(key);
+    }
+
+    return value;
   }
 
   @Override
