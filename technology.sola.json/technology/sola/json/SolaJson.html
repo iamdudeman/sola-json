@@ -142,14 +142,19 @@ loadScripts(document, 'script');</script>
 <div class="block">Serializes a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringify(technology.sola.json.JsonObject)" class="member-name-link">stringify</a><wbr>(<a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a>&nbsp;jsonObject)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringify(technology.sola.json.JsonElement)" class="member-name-link">stringify</a><wbr>(<a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;jsonElement)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Serializes a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> of any type, including strings, numbers, booleans and null.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringify(technology.sola.json.JsonObject)" class="member-name-link">stringify</a><wbr>(<a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a>&nbsp;jsonObject)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Serializes a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringify(T,technology.sola.json.mapper.JsonMapper)" class="member-name-link">stringify</a><wbr>(T&nbsp;object,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringify(T,technology.sola.json.mapper.JsonMapper)" class="member-name-link">stringify</a><wbr>(T&nbsp;object,
  <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;jsonMapper)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Serializes an object of type T to a string using a <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
 </div>
 </div>
@@ -199,7 +204,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="parse(java.lang.String)">
 <h3>parse</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></span>&nbsp;<span class="element-name">parse</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jsonString)</span></div>
-<div class="block">Parses a JSON string into a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a>.</div>
+<div class="block">Parses a JSON string into a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a>. The root may be any JSON value, not only an object or array.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>jsonString</code> - the JSON string to parse</dd>
@@ -239,6 +244,20 @@ loadScripts(document, 'script');</script>
 <dd><code>jsonMapper</code> - the <code>JsonMapper</code> to use during conversion</dd>
 <dt>Returns:</dt>
 <dd>the converted List of type T</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="stringify(technology.sola.json.JsonElement)">
+<h3>stringify</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">stringify</span><wbr><span class="parameters">(<a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;jsonElement)</span></div>
+<div class="block">Serializes a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> of any type, including strings, numbers, booleans and null. The result can be
+ parsed back with <a href="#parse(java.lang.String)"><code>parse(String)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>jsonElement</code> - the <code>JsonElement</code> to serialize</dd>
+<dt>Returns:</dt>
+<dd>serialized JSON string</dd>
 </dl>
 </section>
 </li>
