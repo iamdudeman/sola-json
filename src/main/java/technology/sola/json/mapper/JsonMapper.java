@@ -16,6 +16,10 @@ import java.util.List;
 @NullMarked
 public interface JsonMapper<T> {
   /**
+   * Returns the {@link Class} this mapper handles. This lets a mapper describe its own type, so a collection of mappers
+   * for different types can be registered and looked up by type (for example, keyed by {@link Class#getName()}) without
+   * the caller pairing each class with its mapper by hand.
+   *
    * @return the {@link Class} that will be converted to and from {@link JsonObject}s
    */
   Class<T> getObjectClass();
