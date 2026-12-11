@@ -359,7 +359,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#put(java.lang.String,technology.sola.json.JsonElement)" class="member-name-link">put</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  @Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Associates a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> with a specified key.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#put(java.lang.String,technology.sola.json.JsonObject)" class="member-name-link">put</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  @Nullable <a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a>&nbsp;value)</code></div>
@@ -371,14 +373,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Puts <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> of type <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> into this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(java.lang.String,technology.sola.json.JsonElement)" class="member-name-link">set</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ @Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Formats this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> as a string with no indentation.</div>
+<div class="block">Associates a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> with a specified key and returns this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for chaining.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(int)" class="member-name-link">toString</a><wbr>(int&nbsp;spaces)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Formats this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> as a string with no indentation.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(int)" class="member-name-link">toString</a><wbr>(int&nbsp;spaces)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Formats this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> as a string with specified spaces for indentation.</div>
 </div>
 </div>
@@ -474,11 +482,12 @@ loadScripts(document, 'script');</script>
 <h3>getObject</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></span>&nbsp;<span class="element-name">getObject</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a>&nbsp;defaultValue)</span></div>
-<div class="block">Returns the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -523,11 +532,12 @@ loadScripts(document, 'script');</script>
 <h3>getArray</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></span>&nbsp;<span class="element-name">getArray</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a>&nbsp;defaultValue)</span></div>
-<div class="block">Returns the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -572,11 +582,12 @@ loadScripts(document, 'script');</script>
 <h3>getString</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getString</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;defaultValue)</span></div>
-<div class="block">Returns the string for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the string for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the string to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the string to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -621,11 +632,12 @@ loadScripts(document, 'script');</script>
 <h3>getDouble</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getDouble</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  double&nbsp;defaultValue)</span></div>
-<div class="block">Returns the double for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the double for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the double to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the double to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -670,11 +682,12 @@ loadScripts(document, 'script');</script>
 <h3>getFloat</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">getFloat</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  float&nbsp;defaultValue)</span></div>
-<div class="block">Returns the float for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the float for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the float to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the float to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -720,11 +733,12 @@ loadScripts(document, 'script');</script>
 <h3>getInt</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getInt</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  int&nbsp;defaultValue)</span></div>
-<div class="block">Returns the integer for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the integer for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the integer to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the integer to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -771,11 +785,12 @@ loadScripts(document, 'script');</script>
 <h3>getLong</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getLong</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  long&nbsp;defaultValue)</span></div>
-<div class="block">Returns the long for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the long for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the long to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the long to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -820,11 +835,12 @@ loadScripts(document, 'script');</script>
 <h3>getBoolean</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">getBoolean</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  boolean&nbsp;defaultValue)</span></div>
-<div class="block">Returns the boolean for the specified key. The default value is returned if the key is missing.</div>
+<div class="block">Returns the boolean for the specified key. The default value is returned if the key is missing or
+ if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key of the boolean to be returned</dd>
-<dd><code>defaultValue</code> - the default value to return if the key is missing</dd>
+<dd><code>defaultValue</code> - the default value to return if the key is missing or the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Returns:</dt>
 <dd>the boolean to which the specified key is mapped</dd>
 <dt>Throws:</dt>
@@ -868,11 +884,37 @@ loadScripts(document, 'script');</script>
 <h3>put</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></span>&nbsp;<span class="element-name">put</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  @Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;value)</span></div>
+<div class="block">Associates a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> with a specified key. A <code>null</code> value is stored as
+ <a href="JsonElement.html#NULL"><code>JsonElement.NULL</code></a>.
+ <p>
+ Unlike the other <code>put</code> overloads, this one follows the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html#put(K,V)" title="class or interface in java.util" class="external-link"><code>Map.put(K, V)</code></a> contract and returns the
+ previous value rather than this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>. Use <a href="#set(java.lang.String,technology.sola.json.JsonElement)"><code>set(String, JsonElement)</code></a> to chain calls.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html#put(K,V)" title="class or interface in java.util" class="external-link">put</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&gt;</code></dd>
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html#put(K,V)" title="class or interface in java.util" class="external-link">put</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html" title="class or interface in java.util" class="external-link">HashMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key to associate the <code>JsonElement</code> with</dd>
+<dd><code>value</code> - the <code>JsonElement</code> to associate</dd>
+<dt>Returns:</dt>
+<dd>the previous value associated with the key, or <code>null</code> if there was none</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="set(java.lang.String,technology.sola.json.JsonElement)">
+<h3>set</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></span>&nbsp;<span class="element-name">set</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ @Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;value)</span></div>
+<div class="block">Associates a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> with a specified key and returns this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for chaining. A
+ <code>null</code> value is stored as <a href="JsonElement.html#NULL"><code>JsonElement.NULL</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key to associate the <code>JsonElement</code> with</dd>
+<dd><code>value</code> - the <code>JsonElement</code> to associate</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
 </dl>
 </section>
 </li>
