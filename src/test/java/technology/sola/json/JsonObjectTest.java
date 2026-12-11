@@ -7,6 +7,8 @@ import org.junit.jupiter.api.function.Executable;
 import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.exception.SolaJsonException;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class JsonObjectTest {
@@ -324,6 +326,68 @@ class JsonObjectTest {
 
       assertEquals(2, objectOne.deepMerge(objectTwo).getObject("test").getInt("test"));
       assertEquals(1, objectTwo.deepMerge(objectOne).getObject("test").getInt("test"));
+    }
+  }
+
+  @Nested
+  class mapperMethods {
+    @Test
+    void put_shouldConvertWithMapper() {
+      root.put(TEST_KEY, new TestPojo(1, "test"), TestPojo.JSON_MAPPER);
+
+      assertEquals(1, root.getObject(TEST_KEY).getInt("value"));
+      assertEquals("test", root.getObject(TEST_KEY).getString("value2"));
+    }
+
+    @Test
+    void put_shouldStoreJsonNullForNullValue() {
+      JsonObject result = root.put(TEST_KEY, null, TestPojo.JSON_MAPPER);
+
+      assertSame(root, result);
+      assertTrue(root.isNull(TEST_KEY));
+    }
+
+    @Test
+    void getObject_shouldConvertWithMapper() {
+      root.put(TEST_KEY, new TestPojo(1, "test"), TestPojo.JSON_MAPPER);
+
+      assertEquals(new TestPojo(1, "test"), root.getObject(TEST_KEY, TestPojo.JSON_MAPPER));
+      assertEquals(new TestPojo(1, "test"), root.getObjectOrNull(TEST_KEY, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getObject_shouldThrowForMissingKey() {
+      assertThrows(JsonMissingKeyException.class, () -> root.getObject(TEST_MISSING_KEY, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getObjectOrNull_shouldReturnNullForMissingKeyAndJsonNull() {
+      root.putNull(TEST_KEY);
+
+      assertNull(root.getObjectOrNull(TEST_KEY, TestPojo.JSON_MAPPER));
+      assertNull(root.getObjectOrNull(TEST_MISSING_KEY, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getList_shouldConvertWithMapper() {
+      List<TestPojo> expected = List.of(new TestPojo(1, "one"), new TestPojo(2, "two"));
+      root.put(TEST_KEY, TestPojo.JSON_MAPPER.toJson(expected));
+
+      assertEquals(expected, root.getList(TEST_KEY, TestPojo.JSON_MAPPER));
+      assertEquals(expected, root.getListOrNull(TEST_KEY, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getList_shouldThrowForMissingKey() {
+      assertThrows(JsonMissingKeyException.class, () -> root.getList(TEST_MISSING_KEY, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getListOrNull_shouldReturnNullForMissingKeyAndJsonNull() {
+      root.putNull(TEST_KEY);
+
+      assertNull(root.getListOrNull(TEST_KEY, TestPojo.JSON_MAPPER));
+      assertNull(root.getListOrNull(TEST_MISSING_KEY, TestPojo.JSON_MAPPER));
     }
   }
 }

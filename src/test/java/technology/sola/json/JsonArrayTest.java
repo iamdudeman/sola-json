@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class JsonArrayTest {
@@ -159,6 +161,56 @@ class JsonArrayTest {
       assertTrue(result.isNull(11));
       assertTrue(result.isNull(12));
       assertTrue(result.isNull(13));
+    }
+  }
+
+  @Nested
+  class mapperMethods {
+    @Test
+    void add_shouldConvertWithMapper() {
+      root.add(new TestPojo(1, "test"), TestPojo.JSON_MAPPER);
+
+      assertEquals(1, root.getObject(0).getInt("value"));
+      assertEquals("test", root.getObject(0).getString("value2"));
+    }
+
+    @Test
+    void add_shouldAppendJsonNullForNullValue() {
+      JsonArray result = root.add(null, TestPojo.JSON_MAPPER);
+
+      assertSame(root, result);
+      assertTrue(root.isNull(0));
+    }
+
+    @Test
+    void getObject_shouldConvertWithMapper() {
+      root.add(new TestPojo(1, "test"), TestPojo.JSON_MAPPER);
+
+      assertEquals(new TestPojo(1, "test"), root.getObject(0, TestPojo.JSON_MAPPER));
+      assertEquals(new TestPojo(1, "test"), root.getObjectOrNull(0, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getObjectOrNull_shouldReturnNullForJsonNull() {
+      root.addNull();
+
+      assertNull(root.getObjectOrNull(0, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getList_shouldConvertWithMapper() {
+      List<TestPojo> expected = List.of(new TestPojo(1, "one"), new TestPojo(2, "two"));
+      root.add(TestPojo.JSON_MAPPER.toJson(expected));
+
+      assertEquals(expected, root.getList(0, TestPojo.JSON_MAPPER));
+      assertEquals(expected, root.getListOrNull(0, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getListOrNull_shouldReturnNullForJsonNull() {
+      root.addNull();
+
+      assertNull(root.getListOrNull(0, TestPojo.JSON_MAPPER));
     }
   }
 }

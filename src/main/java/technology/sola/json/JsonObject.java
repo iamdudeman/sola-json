@@ -4,11 +4,13 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
 import technology.sola.json.exception.JsonNonFiniteNumberException;
+import technology.sola.json.mapper.JsonMapper;
 import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 
 /**
  * JsonObject is a {@link java.util.Map} of {@link JsonElement}. It includes methods for accessing members as various
@@ -142,6 +144,70 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
     }
 
     return value.asArray();
+  }
+
+  /**
+   * Returns the object of type T for the specified key, converted from a {@link JsonObject} using the {@link JsonMapper}.
+   *
+   * @param key    the key of the object to be returned
+   * @param mapper the {@code JsonMapper} used to convert the {@code JsonObject}
+   * @param <T>    the type of the object
+   * @return the converted object to which the specified key is mapped
+   * @throws JsonElementTypeException if {@link JsonElement} at key is not of type {@link JsonElementType#JSON_OBJECT}
+   * @throws JsonMissingKeyException if the key is not present
+   */
+  public <T> T getObject(String key, JsonMapper<T> mapper) {
+    return mapper.toObject(getObject(key));
+  }
+
+  /**
+   * Returns the object of type T for the specified key, converted from a {@link JsonObject} using the {@link JsonMapper}.
+   * Returns null if the key is missing or if the value is {@link JsonElementType#NULL}.
+   *
+   * @param key    the key of the object to be returned
+   * @param mapper the {@code JsonMapper} used to convert the {@code JsonObject}
+   * @param <T>    the type of the object
+   * @return the converted object to which the specified key is mapped or null if the key is missing or if the value is {@link JsonElementType#NULL}
+   * @throws JsonElementTypeException if {@link JsonElement} at key is not of type {@link JsonElementType#JSON_OBJECT}
+   */
+  @Nullable
+  public <T> T getObjectOrNull(String key, JsonMapper<T> mapper) {
+    var value = getObjectOrNull(key);
+
+    return value == null ? null : mapper.toObject(value);
+  }
+
+  /**
+   * Returns the {@link List} of type T for the specified key, converted from a {@link JsonArray} using the
+   * {@link JsonMapper}. Each element of the {@code JsonArray} must be a {@link JsonObject}.
+   *
+   * @param key    the key of the list to be returned
+   * @param mapper the {@code JsonMapper} used to convert each element
+   * @param <T>    the type of the list elements
+   * @return the converted list to which the specified key is mapped
+   * @throws JsonElementTypeException if {@link JsonElement} at key is not of type {@link JsonElementType#JSON_ARRAY} or an element is not of type {@link JsonElementType#JSON_OBJECT}
+   * @throws JsonMissingKeyException if the key is not present
+   */
+  public <T> List<T> getList(String key, JsonMapper<T> mapper) {
+    return mapper.toList(getArray(key));
+  }
+
+  /**
+   * Returns the {@link List} of type T for the specified key, converted from a {@link JsonArray} using the
+   * {@link JsonMapper}. Each element of the {@code JsonArray} must be a {@link JsonObject}. Returns null if the key is
+   * missing or if the value is {@link JsonElementType#NULL}.
+   *
+   * @param key    the key of the list to be returned
+   * @param mapper the {@code JsonMapper} used to convert each element
+   * @param <T>    the type of the list elements
+   * @return the converted list to which the specified key is mapped or null if the key is missing or if the value is {@link JsonElementType#NULL}
+   * @throws JsonElementTypeException if {@link JsonElement} at key is not of type {@link JsonElementType#JSON_ARRAY} or an element is not of type {@link JsonElementType#JSON_OBJECT}
+   */
+  @Nullable
+  public <T> List<T> getListOrNull(String key, JsonMapper<T> mapper) {
+    var value = getArrayOrNull(key);
+
+    return value == null ? null : mapper.toList(value);
   }
 
   /**
@@ -682,6 +748,20 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
     put(key, JsonElement.NULL);
 
     return this;
+  }
+
+  /**
+   * Associates an object of type T, converted to a {@link JsonObject} using the {@link JsonMapper}, with a specified
+   * key. A {@code null} value is stored as {@link JsonElement#NULL}.
+   *
+   * @param key    the key to associate the object with
+   * @param value  the object to convert and associate
+   * @param mapper the {@code JsonMapper} used to convert the object
+   * @param <T>    the type of the object
+   * @return this
+   */
+  public <T> JsonObject put(String key, @Nullable T value, JsonMapper<T> mapper) {
+    return put(key, value == null ? null : mapper.toJson(value));
   }
 
   /**

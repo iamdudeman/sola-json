@@ -4,11 +4,13 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
 import technology.sola.json.exception.JsonNonFiniteNumberException;
+import technology.sola.json.mapper.JsonMapper;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 /**
  * JsonArray is an array of {@link JsonElement}s. It includes methods for accessing members as various
@@ -102,6 +104,72 @@ public class JsonArray extends ArrayList<JsonElement> {
     }
 
     return item.asArray();
+  }
+
+  /**
+   * Returns the object of type T at the specified position in this {@link JsonArray}, converted from a
+   * {@link JsonObject} using the {@link JsonMapper}.
+   *
+   * @param index  the index of the object to return
+   * @param mapper the {@code JsonMapper} used to convert the {@code JsonObject}
+   * @param <T>    the type of the object
+   * @return the converted object at specified index
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_OBJECT}
+   */
+  public <T> T getObject(int index, JsonMapper<T> mapper) {
+    return mapper.toObject(getObject(index));
+  }
+
+  /**
+   * Returns the object of type T at the specified position in this {@link JsonArray}, converted from a
+   * {@link JsonObject} using the {@link JsonMapper}. If the {@link JsonElement} at index is
+   * {@link JsonElementType#NULL} then {@code null} is returned.
+   *
+   * @param index  the index of the object to return
+   * @param mapper the {@code JsonMapper} used to convert the {@code JsonObject}
+   * @param <T>    the type of the object
+   * @return the converted object at specified index or {@code null} if {@link JsonElementType#NULL}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_OBJECT}
+   */
+  @Nullable
+  public <T> T getObjectOrNull(int index, JsonMapper<T> mapper) {
+    var value = getObjectOrNull(index);
+
+    return value == null ? null : mapper.toObject(value);
+  }
+
+  /**
+   * Returns the {@link List} of type T at the specified position in this {@link JsonArray}, converted from a
+   * {@link JsonArray} using the {@link JsonMapper}. Each element of the nested {@code JsonArray} must be a
+   * {@link JsonObject}.
+   *
+   * @param index  the index of the list to return
+   * @param mapper the {@code JsonMapper} used to convert each element
+   * @param <T>    the type of the list elements
+   * @return the converted list at specified index
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_ARRAY} or an element is not of type {@link JsonElementType#JSON_OBJECT}
+   */
+  public <T> List<T> getList(int index, JsonMapper<T> mapper) {
+    return mapper.toList(getArray(index));
+  }
+
+  /**
+   * Returns the {@link List} of type T at the specified position in this {@link JsonArray}, converted from a
+   * {@link JsonArray} using the {@link JsonMapper}. Each element of the nested {@code JsonArray} must be a
+   * {@link JsonObject}. If the {@link JsonElement} at index is {@link JsonElementType#NULL} then {@code null} is
+   * returned.
+   *
+   * @param index  the index of the list to return
+   * @param mapper the {@code JsonMapper} used to convert each element
+   * @param <T>    the type of the list elements
+   * @return the converted list at specified index or {@code null} if {@link JsonElementType#NULL}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_ARRAY} or an element is not of type {@link JsonElementType#JSON_OBJECT}
+   */
+  @Nullable
+  public <T> List<T> getListOrNull(int index, JsonMapper<T> mapper) {
+    var value = getArrayOrNull(index);
+
+    return value == null ? null : mapper.toList(value);
   }
 
   /**
@@ -483,6 +551,19 @@ public class JsonArray extends ArrayList<JsonElement> {
     add(JsonElement.NULL);
 
     return this;
+  }
+
+  /**
+   * Appends an object of type T, converted to a {@link JsonObject} using the {@link JsonMapper}, to the end of this
+   * {@link JsonArray}. If the specified value is {@code null} the {@link JsonElementType#NULL} will be appended.
+   *
+   * @param value  the object to convert and append
+   * @param mapper the {@code JsonMapper} used to convert the object
+   * @param <T>    the type of the object
+   * @return this
+   */
+  public <T> JsonArray add(@Nullable T value, JsonMapper<T> mapper) {
+    return add(value == null ? null : mapper.toJson(value));
   }
 
   /**
