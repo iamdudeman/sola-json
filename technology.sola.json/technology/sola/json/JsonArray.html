@@ -218,104 +218,139 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Appends the specified <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> to the end of this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addNull()" class="member-name-link">addNull</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#add(T,technology.sola.json.mapper.JsonMapper)" class="member-name-link">add</a><wbr>(@Nullable T&nbsp;value,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Appends <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> to the end of this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Appends an object of type T, converted to a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>, to the end of this
+ <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArray(int)" class="member-name-link">getArray</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addNull()" class="member-name-link">addNull</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Appends <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> to the end of this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArrayOrNull(int)" class="member-name-link">getArrayOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArray(int)" class="member-name-link">getArray</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBoolean(int)" class="member-name-link">getBoolean</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArrayOrNull(int)" class="member-name-link">getArrayOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the boolean at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Returns the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBooleanOrNull(int)" class="member-name-link">getBooleanOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBoolean(int)" class="member-name-link">getBoolean</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the boolean at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDouble(int)" class="member-name-link">getDouble</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBooleanOrNull(int)" class="member-name-link">getBooleanOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the double at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Returns the boolean at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDoubleOrNull(int)" class="member-name-link">getDoubleOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDouble(int)" class="member-name-link">getDouble</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the double at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFloat(int)" class="member-name-link">getFloat</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDoubleOrNull(int)" class="member-name-link">getDoubleOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the float at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Returns the double at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFloatOrNull(int)" class="member-name-link">getFloatOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFloat(int)" class="member-name-link">getFloat</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the float at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInt(int)" class="member-name-link">getInt</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFloatOrNull(int)" class="member-name-link">getFloatOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the integer at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Returns the float at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIntOrNull(int)" class="member-name-link">getIntOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInt(int)" class="member-name-link">getInt</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the integer at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLong(int)" class="member-name-link">getLong</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIntOrNull(int)" class="member-name-link">getIntOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the long at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+<div class="block">Returns the integer at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLongOrNull(int)" class="member-name-link">getLongOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getList(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getList</a><wbr>(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getListOrNull(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getListOrNull</a><wbr>(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLong(int)" class="member-name-link">getLong</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the long at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObject(int)" class="member-name-link">getObject</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLongOrNull(int)" class="member-name-link">getLongOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the long at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObject(int)" class="member-name-link">getObject</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObject(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObject</a><wbr>(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the object of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObjectOrNull(int)" class="member-name-link">getObjectOrNull</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getString(int)" class="member-name-link">getString</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObjectOrNull(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObjectOrNull</a><wbr>(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the String at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStringOrNull(int)" class="member-name-link">getStringOrNull</a><wbr>(int&nbsp;index)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the String at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNull(int)" class="member-name-link">isNull</a><wbr>(int&nbsp;index)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns true if the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> as of type <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
+<div class="block">Returns the object of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getString(int)" class="member-name-link">getString</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Formats this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> as a string with no indentation.</div>
+<div class="block">Returns the String at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStringOrNull(int)" class="member-name-link">getStringOrNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the String at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNull(int)" class="member-name-link">isNull</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns true if the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> as of type <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(int)" class="member-name-link">toString</a><wbr>(int&nbsp;spaces)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Formats this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> as a string with no indentation.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(int)" class="member-name-link">toString</a><wbr>(int&nbsp;spaces)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Formats this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> as a string with specified number of spaces for indentation.</div>
 </div>
 </div>
@@ -448,6 +483,90 @@ loadScripts(document, 'script');</script>
 <dd>the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> at specified index</dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getObject(int,technology.sola.json.mapper.JsonMapper)">
+<h3>getObject</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getObject</span><wbr><span class="parameters">(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the object of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the object</dd>
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the object to return</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert the <code>JsonObject</code></dd>
+<dt>Returns:</dt>
+<dd>the converted object at specified index</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getObjectOrNull(int,technology.sola.json.mapper.JsonMapper)">
+<h3>getObjectOrNull</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@Nullable T</span>&nbsp;<span class="element-name">getObjectOrNull</span><wbr><span class="parameters">(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the object of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>. If the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is
+ <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> then <code>null</code> is returned.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the object</dd>
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the object to return</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert the <code>JsonObject</code></dd>
+<dt>Returns:</dt>
+<dd>the converted object at specified index or <code>null</code> if <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getList(int,technology.sola.json.mapper.JsonMapper)">
+<h3>getList</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getList</span><wbr><span class="parameters">(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>. Each element of the nested <code>JsonArray</code> must be a
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the list elements</dd>
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the list to return</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert each element</dd>
+<dt>Returns:</dt>
+<dd>the converted list at specified index</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or an element is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getListOrNull(int,technology.sola.json.mapper.JsonMapper)">
+<h3>getListOrNull</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getListOrNull</span><wbr><span class="parameters">(int&nbsp;index,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T at the specified position in this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>. Each element of the nested <code>JsonArray</code> must be a
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>. If the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> then <code>null</code> is
+ returned.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the list elements</dd>
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the list to return</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert each element</dd>
+<dt>Returns:</dt>
+<dd>the converted list at specified index or <code>null</code> if <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or an element is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
 </dl>
 </section>
 </li>
@@ -870,6 +989,24 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></span>&nbsp;<span class="element-name">addNull</span>()</div>
 <div class="block">Appends <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> to the end of this <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 <dl class="notes">
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="add(T,technology.sola.json.mapper.JsonMapper)">
+<h3 id="add(java.lang.Object,technology.sola.json.mapper.JsonMapper)">add</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="JsonArray.html" title="class in technology.sola.json">JsonArray</a></span>&nbsp;<span class="element-name">add</span><wbr><span class="parameters">(@Nullable T&nbsp;value,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Appends an object of type T, converted to a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>, to the end of this
+ <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>. If the specified value is <code>null</code> the <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> will be appended.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the object</dd>
+<dt>Parameters:</dt>
+<dd><code>value</code> - the object to convert and append</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert the object</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

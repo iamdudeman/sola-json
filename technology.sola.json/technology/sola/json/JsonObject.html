@@ -231,6 +231,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the integer for the specified key.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getList(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getListOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getListOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLong(java.lang.String)" class="member-name-link">getLong</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -258,10 +272,22 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObjectOrNull(java.lang.String)" class="member-name-link">getObjectOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObject(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObject</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the object of type T for the specified key, converted from a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObjectOrNull(java.lang.String)" class="member-name-link">getObjectOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObjectOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObjectOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the object of type T for the specified key, converted from a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getString(java.lang.String)" class="member-name-link">getString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
@@ -368,25 +394,33 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Associates a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> with a specified key.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#putNull(java.lang.String)" class="member-name-link">putNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#put(java.lang.String,T,technology.sola.json.mapper.JsonMapper)" class="member-name-link">put</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ @Nullable T&nbsp;value,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Puts <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> of type <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> into this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
+<div class="block">Associates an object of type T, converted to a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>, with a specified
+ key.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(java.lang.String,technology.sola.json.JsonElement)" class="member-name-link">set</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
- @Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#putNull(java.lang.String)" class="member-name-link">putNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Puts <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> of type <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> into this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(java.lang.String,technology.sola.json.JsonElement)" class="member-name-link">set</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ @Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Associates a <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> with a specified key and returns this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for chaining.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Formats this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> as a string with no indentation.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(int)" class="member-name-link">toString</a><wbr>(int&nbsp;spaces)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(int)" class="member-name-link">toString</a><wbr>(int&nbsp;spaces)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Formats this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> as a string with specified spaces for indentation.</div>
 </div>
 </div>
@@ -558,6 +592,88 @@ loadScripts(document, 'script');</script>
 <dd>the <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> to which the specified key is mapped or null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at index is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getObject(java.lang.String,technology.sola.json.mapper.JsonMapper)">
+<h3>getObject</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getObject</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the object of type T for the specified key, converted from a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the object</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key of the object to be returned</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert the <code>JsonObject</code></dd>
+<dt>Returns:</dt>
+<dd>the converted object to which the specified key is mapped</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getObjectOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)">
+<h3>getObjectOrNull</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@Nullable T</span>&nbsp;<span class="element-name">getObjectOrNull</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the object of type T for the specified key, converted from a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.
+ Returns null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the object</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key of the object to be returned</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert the <code>JsonObject</code></dd>
+<dt>Returns:</dt>
+<dd>the converted object to which the specified key is mapped or null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getList(java.lang.String,technology.sola.json.mapper.JsonMapper)">
+<h3>getList</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getList</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>. Each element of the <code>JsonArray</code> must be a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the list elements</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key of the list to be returned</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert each element</dd>
+<dt>Returns:</dt>
+<dd>the converted list to which the specified key is mapped</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or an element is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getListOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)">
+<h3>getListOrNull</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getListOrNull</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>. Each element of the <code>JsonArray</code> must be a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>. Returns null if the key is
+ missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the list elements</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key of the list to be returned</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert each element</dd>
+<dt>Returns:</dt>
+<dd>the converted list to which the specified key is mapped or null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or an element is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
 </dl>
 </section>
 </li>
@@ -1129,6 +1245,26 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key to put a NULL JSON value into</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="put(java.lang.String,T,technology.sola.json.mapper.JsonMapper)">
+<h3 id="put(java.lang.String,java.lang.Object,technology.sola.json.mapper.JsonMapper)">put</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="JsonObject.html" title="class in technology.sola.json">JsonObject</a></span>&nbsp;<span class="element-name">put</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ @Nullable T&nbsp;value,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
+<div class="block">Associates an object of type T, converted to a <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>, with a specified
+ key. A <code>null</code> value is stored as <a href="JsonElement.html#NULL"><code>JsonElement.NULL</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the object</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key to associate the object with</dd>
+<dd><code>value</code> - the object to convert and associate</dd>
+<dd><code>mapper</code> - the <code>JsonMapper</code> used to convert the object</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

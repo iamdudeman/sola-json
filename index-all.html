@@ -108,6 +108,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Appends the specified <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> to the end of this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#add(T,technology.sola.json.mapper.JsonMapper)" class="member-name-link">add(T, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Appends an object of type T, converted to a <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>, to the end of this
+ <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+</dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#addNull()" class="member-name-link">addNull()</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
 <dd>
 <div class="block">Appends <a href="technology.sola.json/technology/sola/json/JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a> to the end of this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
@@ -338,6 +343,26 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="technology.sola.json/technology/sola/json/exception/SolaJsonErrorWithLineAndColumn.html#getLine()" class="member-name-link">getLine()</a> - Method in interface technology.sola.json.exception.<a href="technology.sola.json/technology/sola/json/exception/SolaJsonErrorWithLineAndColumn.html" title="interface in technology.sola.json.exception">SolaJsonErrorWithLineAndColumn</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getList(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getList(int, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#getList(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getList(String, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
+ <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getListOrNull(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getListOrNull(int, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#getListOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getListOrNull(String, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
+ <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getLong(int)" class="member-name-link">getLong(int)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
 <dd>
 <div class="block">Returns the long at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
@@ -364,6 +389,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getObject(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObject(int, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Returns the object of type T at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#getObject(java.lang.String)" class="member-name-link">getObject(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
 <dd>
 <div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key.</div>
@@ -372,15 +402,30 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key.</div>
 </dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#getObject(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObject(String, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Returns the object of type T for the specified key, converted from a <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
 <dt><a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html#getObjectClass()" class="member-name-link">getObjectClass()</a> - Method in interface technology.sola.json.mapper.<a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link"><code>Class</code></a> this mapper handles.</div>
+</dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getObjectOrNull(int)" class="member-name-link">getObjectOrNull(int)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
 <dd>
 <div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
 </dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getObjectOrNull(int,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObjectOrNull(int, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Returns the object of type T at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, converted from a
+ <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#getObjectOrNull(java.lang.String)" class="member-name-link">getObjectOrNull(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
 <dd>
 <div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> for the specified key.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#getObjectOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getObjectOrNull(String, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Returns the object of type T for the specified key, converted from a <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
 </dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getString(int)" class="member-name-link">getString(int)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
 <dd>
@@ -786,6 +831,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#put(java.lang.String,technology.sola.json.JsonObject)" class="member-name-link">put(String, JsonObject)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
 <dd>
 <div class="block">Associates a <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> with a specified key.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#put(java.lang.String,T,technology.sola.json.mapper.JsonMapper)" class="member-name-link">put(String, T, JsonMapper&lt;T&gt;)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Associates an object of type T, converted to a <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>, with a specified
+ key.</div>
 </dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#putNull(java.lang.String)" class="member-name-link">putNull(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
 <dd>
