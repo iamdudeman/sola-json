@@ -45,6 +45,7 @@ public class BasicUsage {
 
         root.put("key2", 10);
         System.out.println(solaJson.stringify(root));
+        System.out.println(new SolaJson(new JsonSerializerConfig(2)).stringify(root));
     }
 }
 ```
@@ -53,6 +54,10 @@ public class BasicUsage {
 # Output
 value
 {"key":"value","key2":10}
+{
+  "key": "value",
+  "key2": 10
+}
 ```
 
 ### Usage with JsonMapper
