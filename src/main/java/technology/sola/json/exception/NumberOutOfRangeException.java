@@ -1,7 +1,6 @@
-package technology.sola.json.parser.exception;
+package technology.sola.json.exception;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.exception.JsonParseException;
 
 /**
  * Exception thrown when a JSON number is too large in magnitude to be represented as a finite {@code double}.

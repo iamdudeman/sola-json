@@ -4,13 +4,14 @@ import org.jspecify.annotations.NullMarked;
 import technology.sola.json.JsonArray;
 import technology.sola.json.JsonElement;
 import technology.sola.json.JsonObject;
-import technology.sola.json.parser.exception.InvalidSyntaxException;
-import technology.sola.json.parser.exception.NumberOutOfRangeException;
+import technology.sola.json.exception.InvalidSyntaxException;
+import technology.sola.json.exception.NumberOutOfRangeException;
 import technology.sola.json.tokenizer.Token;
 import technology.sola.json.tokenizer.TokenType;
 import technology.sola.json.tokenizer.JsonTokenizer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -40,7 +41,7 @@ public class JsonParser {
     JsonElement node = ruleValue();
 
     if (currentToken.type() != TokenType.EOF) {
-      throw new InvalidSyntaxException(currentToken, TokenType.EOF);
+      throw syntaxError(currentToken, TokenType.EOF);
     }
 
     return node;
@@ -120,7 +121,7 @@ public class JsonParser {
           ? new JsonElement(parseFiniteDouble(token, value))
           : new JsonElement(Long.parseLong(value));
       }
-      default -> throw new InvalidSyntaxException(
+      default -> throw syntaxError(
         currentToken,
         TokenType.L_BRACKET, TokenType.L_CURLY, TokenType.TRUE, TokenType.FALSE, TokenType.NULL, TokenType.STRING, TokenType.NUMBER
       );
@@ -136,6 +137,15 @@ public class JsonParser {
     }
 
     return parsed;
+  }
+
+  private static InvalidSyntaxException syntaxError(Token actual, TokenType... expected) {
+    return new InvalidSyntaxException(
+      actual.type().name(),
+      Arrays.stream(expected).map(TokenType::name).toList(),
+      actual.line(),
+      actual.column()
+    );
   }
 
   private static boolean isDecimalNumber(String value) {
@@ -158,7 +168,7 @@ public class JsonParser {
 
       return token;
     } else {
-      throw new InvalidSyntaxException(currentToken, tokenType);
+      throw syntaxError(currentToken, tokenType);
     }
   }
 }

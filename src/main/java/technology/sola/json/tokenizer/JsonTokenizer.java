@@ -1,7 +1,7 @@
 package technology.sola.json.tokenizer;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.tokenizer.exception.*;
+import technology.sola.json.exception.*;
 
 /**
  * A JSON tokenizer implementation.

@@ -1,10 +1,11 @@
-package technology.sola.json.tokenizer.exception;
+package technology.sola.json.exception;
 
-import technology.sola.json.exception.JsonParseException;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Exception for when an invalid keyword is found during tokenization.
  */
+@NullMarked
 public class InvalidKeywordException extends JsonParseException {
   private transient final String expected;
   private transient final String actual;

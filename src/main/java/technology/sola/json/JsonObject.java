@@ -57,10 +57,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the {@link JsonObject} for the specified key. The default value is returned if the key is missing.
+   * Returns the {@link JsonObject} for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key          the key of the {@link JsonObject} to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the {@link JsonObject} to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_OBJECT}
    */
@@ -106,10 +107,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the {@link JsonArray} for the specified key. The default value is returned if the key is missing.
+   * Returns the {@link JsonArray} for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the {@link JsonArray} to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the {@link JsonArray} to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_ARRAY}
    */
@@ -155,10 +157,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the string for the specified key. The default value is returned if the key is missing.
+   * Returns the string for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the string to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the string to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#STRING}
    */
@@ -204,10 +207,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the double for the specified key. The default value is returned if the key is missing.
+   * Returns the double for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the double to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the double to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
@@ -253,10 +257,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the float for the specified key. The default value is returned if the key is missing.
+   * Returns the float for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the float to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the float to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#DOUBLE} or {@link JsonElementType#LONG}
    */
@@ -303,10 +308,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the integer for the specified key. The default value is returned if the key is missing.
+   * Returns the integer for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the integer to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the integer to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
    * @throws ArithmeticException if the value does not fit in an int
@@ -354,10 +360,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the long for the specified key. The default value is returned if the key is missing.
+   * Returns the long for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the long to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the long to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#LONG}
    */
@@ -403,10 +410,11 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   }
 
   /**
-   * Returns the boolean for the specified key. The default value is returned if the key is missing.
+   * Returns the boolean for the specified key. The default value is returned if the key is missing or
+   * if the value is {@link JsonElementType#NULL}.
    *
    * @param key the key of the boolean to be returned
-   * @param defaultValue the default value to return if the key is missing
+   * @param defaultValue the default value to return if the key is missing or the value is {@link JsonElementType#NULL}
    * @return the boolean to which the specified key is mapped
    * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#BOOLEAN}
    */
@@ -460,10 +468,35 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
     return value;
   }
 
+  /**
+   * Associates a {@link JsonElement} with a specified key. A {@code null} value is stored as
+   * {@link JsonElement#NULL}.
+   * <p>
+   * Unlike the other {@code put} overloads, this one follows the {@link java.util.Map#put} contract and returns the
+   * previous value rather than this {@link JsonObject}. Use {@link #set(String, JsonElement)} to chain calls.
+   *
+   * @param key   the key to associate the {@code JsonElement} with
+   * @param value the {@code JsonElement} to associate
+   * @return the previous value associated with the key, or {@code null} if there was none
+   */
   @Override
   @Nullable
   public JsonElement put(String key, @Nullable JsonElement value) {
     return super.put(key, value == null ? JsonElement.NULL : value);
+  }
+
+  /**
+   * Associates a {@link JsonElement} with a specified key and returns this {@link JsonObject} for chaining. A
+   * {@code null} value is stored as {@link JsonElement#NULL}.
+   *
+   * @param key   the key to associate the {@code JsonElement} with
+   * @param value the {@code JsonElement} to associate
+   * @return this
+   */
+  public JsonObject set(String key, @Nullable JsonElement value) {
+    put(key, value);
+
+    return this;
   }
 
   /**

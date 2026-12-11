@@ -1,7 +1,6 @@
-package technology.sola.json.tokenizer.exception;
+package technology.sola.json.exception;
 
 import org.jspecify.annotations.NullMarked;
-import technology.sola.json.exception.JsonParseException;
 
 /**
  * Exception thrown when an invalid control character is found during tokenization.
