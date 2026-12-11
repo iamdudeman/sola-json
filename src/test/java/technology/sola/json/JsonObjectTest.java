@@ -215,6 +215,40 @@ class JsonObjectTest {
   }
 
   @Nested
+  class putAndSetJsonElement {
+    @Test
+    void put_shouldReturnPreviousValue() {
+      assertNull(root.put(TEST_KEY, new JsonElement(1)));
+      assertEquals(new JsonElement(1), root.put(TEST_KEY, new JsonElement(2)));
+      assertEquals(2, root.getInt(TEST_KEY));
+    }
+
+    @Test
+    void set_shouldReturnThisForChaining() {
+      JsonObject result = root
+        .set(TEST_KEY, new JsonElement("value"))
+        .set("other", (JsonElement) null);
+
+      assertSame(root, result);
+      assertEquals("value", root.getString(TEST_KEY));
+      assertTrue(root.isNull("other"));
+    }
+  }
+
+  @Nested
+  class defaultValues {
+    @Test
+    void getWithDefault_shouldReturnDefaultForMissingKeyAndJsonNull() {
+      root.putNull(TEST_KEY);
+
+      assertEquals("default", root.getString(TEST_KEY, "default"));
+      assertEquals("default", root.getString(TEST_MISSING_KEY, "default"));
+      assertEquals(5, root.getInt(TEST_KEY, 5));
+      assertEquals(5, root.getInt(TEST_MISSING_KEY, 5));
+    }
+  }
+
+  @Nested
   class missingKey {
     @Test
     void requiredGetters_shouldThrowJsonMissingKeyExceptionWithKey() {

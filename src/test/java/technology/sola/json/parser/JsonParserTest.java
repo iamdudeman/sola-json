@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import technology.sola.json.JsonArray;
 import technology.sola.json.JsonElement;
 import technology.sola.json.JsonObject;
-import technology.sola.json.parser.exception.InvalidSyntaxException;
-import technology.sola.json.parser.exception.NumberOutOfRangeException;
+import technology.sola.json.exception.InvalidSyntaxException;
+import technology.sola.json.exception.NumberOutOfRangeException;
 import technology.sola.json.tokenizer.TokenType;
 import technology.sola.json.tokenizer.JsonTokenizer;
 
@@ -21,11 +21,11 @@ class JsonParserTest {
 
     InvalidSyntaxException invalidSyntaxException = assertThrows(InvalidSyntaxException.class, () -> parse(input));
     assertEquals(2, invalidSyntaxException.getColumn());
-    assertEquals(TokenType.COLON, invalidSyntaxException.getActual());
-    var expectedList = List.of(invalidSyntaxException.getExpected());
-    assertTrue(expectedList.contains(TokenType.L_BRACKET));
-    assertTrue(expectedList.contains(TokenType.L_CURLY));
-    assertTrue(expectedList.contains(TokenType.STRING));
+    assertEquals(TokenType.COLON.name(), invalidSyntaxException.getActual());
+    var expectedList = invalidSyntaxException.getExpected();
+    assertTrue(expectedList.contains(TokenType.L_BRACKET.name()));
+    assertTrue(expectedList.contains(TokenType.L_CURLY.name()));
+    assertTrue(expectedList.contains(TokenType.STRING.name()));
   }
 
   @Test
@@ -42,8 +42,8 @@ class JsonParserTest {
   void whenPrimitiveRootFollowedByMore_shouldThrowException() {
     InvalidSyntaxException invalidSyntaxException = assertThrows(InvalidSyntaxException.class, () -> parse("1 2"));
 
-    assertEquals(TokenType.NUMBER, invalidSyntaxException.getActual());
-    assertArrayEquals(new TokenType[] { TokenType.EOF }, invalidSyntaxException.getExpected());
+    assertEquals(TokenType.NUMBER.name(), invalidSyntaxException.getActual());
+    assertEquals(List.of(TokenType.EOF.name()), invalidSyntaxException.getExpected());
   }
 
   @Test
@@ -57,15 +57,15 @@ class JsonParserTest {
     InvalidSyntaxException invalidSyntaxException = assertThrows(InvalidSyntaxException.class, () -> parse(input));
     assertEquals(2, invalidSyntaxException.getLine());
     assertEquals(10, invalidSyntaxException.getColumn());
-    assertEquals(TokenType.R_CURLY, invalidSyntaxException.getActual());
-    var expectedList = List.of(invalidSyntaxException.getExpected());
-    assertTrue(expectedList.contains(TokenType.L_BRACKET));
-    assertTrue(expectedList.contains(TokenType.L_CURLY));
-    assertTrue(expectedList.contains(TokenType.TRUE));
-    assertTrue(expectedList.contains(TokenType.FALSE));
-    assertTrue(expectedList.contains(TokenType.NULL));
-    assertTrue(expectedList.contains(TokenType.STRING));
-    assertTrue(expectedList.contains(TokenType.NUMBER));
+    assertEquals(TokenType.R_CURLY.name(), invalidSyntaxException.getActual());
+    var expectedList = invalidSyntaxException.getExpected();
+    assertTrue(expectedList.contains(TokenType.L_BRACKET.name()));
+    assertTrue(expectedList.contains(TokenType.L_CURLY.name()));
+    assertTrue(expectedList.contains(TokenType.TRUE.name()));
+    assertTrue(expectedList.contains(TokenType.FALSE.name()));
+    assertTrue(expectedList.contains(TokenType.NULL.name()));
+    assertTrue(expectedList.contains(TokenType.STRING.name()));
+    assertTrue(expectedList.contains(TokenType.NUMBER.name()));
   }
 
   @Nested

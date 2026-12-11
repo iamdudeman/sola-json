@@ -2,10 +2,7 @@
 
 ## Public API (priority order)
 
-1. Stop exporting `tokenizer`/`parser` internals from `module-info` (move exceptions to an exported package)
-2. Address `JsonObject#put(String, JsonElement)` returning the previous value instead of `this` (add a chaining `set`/`with`, or document it)
-3. Fix `getX(key, default)` Javadoc to mention the default is also returned for JSON `null`
-4. Use or remove `JsonMapper#getObjectClass()`
+1. Use or remove `JsonMapper#getObjectClass()`
 
 ## Convenience methods (priority order)
 
