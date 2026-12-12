@@ -22,7 +22,12 @@ public class JsonTokenizer {
    */
   public JsonTokenizer(String text) {
     characters = text.toCharArray();
-    currentChar = characters[textIndex];
+
+    if (characters.length == 0) {
+      isDone = true;
+    } else {
+      currentChar = characters[textIndex];
+    }
   }
 
   /**

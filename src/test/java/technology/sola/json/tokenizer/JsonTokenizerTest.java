@@ -67,6 +67,13 @@ class JsonTokenizerTest {
     }
 
     @Test
+    void whenEmpty_shouldReturnEof() {
+      createTest("")
+        .assertNextToken(TokenType.EOF)
+        .assertNextToken(TokenType.EOF);
+    }
+
+    @Test
     void shouldEndWithEof() {
       var input = "  ";
 
