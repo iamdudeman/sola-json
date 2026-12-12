@@ -76,6 +76,38 @@ class JsonElementTest {
     assertTrue(new JsonElement((JsonArray) null).isNull());
   }
 
+  @Nested
+  class typePredicates {
+    @Test
+    void shouldMatchOnlyTheElementType() {
+      assertPredicates(new JsonElement(new JsonObject()), true, false, false, false, false, false);
+      assertPredicates(new JsonElement(new JsonArray()), false, true, false, false, false, false);
+      assertPredicates(new JsonElement("text"), false, false, true, false, false, false);
+      assertPredicates(new JsonElement(1L), false, false, false, true, false, false);
+      assertPredicates(new JsonElement(1.5), false, false, false, true, false, false);
+      assertPredicates(JsonElement.TRUE, false, false, false, false, true, false);
+      assertPredicates(JsonElement.NULL, false, false, false, false, false, true);
+    }
+
+    @Test
+    void whenValueIsNull_shouldOnlyBeNull() {
+      assertPredicates(new JsonElement((JsonObject) null), false, false, false, false, false, true);
+      assertPredicates(new JsonElement((String) null), false, false, false, false, false, true);
+      assertPredicates(new JsonElement((Long) null), false, false, false, false, false, true);
+    }
+
+    private void assertPredicates(
+      JsonElement element, boolean isObject, boolean isArray, boolean isString, boolean isNumber, boolean isBoolean, boolean isNull
+    ) {
+      assertEquals(isObject, element.isObject());
+      assertEquals(isArray, element.isArray());
+      assertEquals(isString, element.isString());
+      assertEquals(isNumber, element.isNumber());
+      assertEquals(isBoolean, element.isBoolean());
+      assertEquals(isNull, element.isNull());
+    }
+  }
+
   @Test
   void toString_whenTypeString_withEscapedCharacters_shouldProperlyEscape() {
     JsonElement jsonElement = new JsonElement("\"\\");
