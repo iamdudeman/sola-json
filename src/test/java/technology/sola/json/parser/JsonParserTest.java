@@ -29,6 +29,17 @@ class JsonParserTest {
   }
 
   @Test
+  void whenEmptyOrWhitespaceOnly_shouldThrowSyntaxException() {
+    InvalidSyntaxException emptyException = assertThrows(InvalidSyntaxException.class, () -> parse(""));
+    assertEquals(TokenType.EOF.name(), emptyException.getActual());
+    assertEquals(1, emptyException.getLine());
+    assertEquals(1, emptyException.getColumn());
+
+    InvalidSyntaxException whitespaceException = assertThrows(InvalidSyntaxException.class, () -> parse("  \n "));
+    assertEquals(TokenType.EOF.name(), whitespaceException.getActual());
+  }
+
+  @Test
   void whenPrimitiveRoot_shouldParse() {
     assertEquals(new JsonElement("test"), parse(" \"test\" "));
     assertEquals(new JsonElement(12L), parse("12"));
