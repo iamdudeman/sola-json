@@ -232,11 +232,25 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the integer for the specified key.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getList(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
- <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getList(java.lang.String,java.util.function.Function)" class="member-name-link">getList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>,<wbr>T&gt;&nbsp;converter)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> by applying the
+ converter to each element.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getList(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper">JsonMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> using the
  <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getListOrNull(java.lang.String,java.util.function.Function)" class="member-name-link">getListOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>,<wbr>T&gt;&nbsp;converter)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> by applying the
+ converter to each element.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getListOrNull(java.lang.String,technology.sola.json.mapper.JsonMapper)" class="member-name-link">getListOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
@@ -674,6 +688,48 @@ loadScripts(document, 'script');</script>
 <dd>the converted list to which the specified key is mapped or null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
 <dt>Throws:</dt>
 <dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or an element is not of type <a href="JsonElementType.html#JSON_OBJECT"><code>JsonElementType.JSON_OBJECT</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getList(java.lang.String,java.util.function.Function)">
+<h3>getList</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getList</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>,<wbr>T&gt;&nbsp;converter)</span></div>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> by applying the
+ converter to each element. This works for arrays of any element type, for example
+ <code>getList("tags", JsonElement::asString)</code>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the list elements</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key of the list to be returned</dd>
+<dd><code>converter</code> - the function used to convert each <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a></dd>
+<dt>Returns:</dt>
+<dd>the converted list to which the specified key is mapped</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or the converter rejects an element</dd>
+<dd><code><a href="exception/JsonMissingKeyException.html" title="class in technology.sola.json.exception">JsonMissingKeyException</a></code> - if the key is not present</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getListOrNull(java.lang.String,java.util.function.Function)">
+<h3>getListOrNull</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getListOrNull</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a>,<wbr>T&gt;&nbsp;converter)</span></div>
+<div class="block">Returns the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of type T for the specified key, converted from a <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a> by applying the
+ converter to each element. Returns null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the type of the list elements</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key of the list to be returned</dd>
+<dd><code>converter</code> - the function used to convert each <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a></dd>
+<dt>Returns:</dt>
+<dd>the converted list to which the specified key is mapped or null if the key is missing or if the value is <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a></dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at key is not of type <a href="JsonElementType.html#JSON_ARRAY"><code>JsonElementType.JSON_ARRAY</code></a> or the converter rejects an element</dd>
 </dl>
 </section>
 </li>
