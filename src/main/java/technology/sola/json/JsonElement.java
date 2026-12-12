@@ -227,6 +227,41 @@ public class JsonElement {
   }
 
   /**
+   * @return true if this JsonElement's type is {@link JsonElementType#JSON_OBJECT}
+   */
+  public boolean isObject() {
+    return type == JsonElementType.JSON_OBJECT;
+  }
+
+  /**
+   * @return true if this JsonElement's type is {@link JsonElementType#JSON_ARRAY}
+   */
+  public boolean isArray() {
+    return type == JsonElementType.JSON_ARRAY;
+  }
+
+  /**
+   * @return true if this JsonElement's type is {@link JsonElementType#STRING}
+   */
+  public boolean isString() {
+    return type == JsonElementType.STRING;
+  }
+
+  /**
+   * @return true if this JsonElement's type is {@link JsonElementType#LONG} or {@link JsonElementType#DOUBLE}
+   */
+  public boolean isNumber() {
+    return type == JsonElementType.LONG || type == JsonElementType.DOUBLE;
+  }
+
+  /**
+   * @return true if this JsonElement's type is {@link JsonElementType#BOOLEAN}
+   */
+  public boolean isBoolean() {
+    return type == JsonElementType.BOOLEAN;
+  }
+
+  /**
    * @return the type of this JsonElement
    */
   public JsonElementType getType() {
