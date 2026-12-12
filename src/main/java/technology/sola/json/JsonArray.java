@@ -11,6 +11,7 @@ import technology.sola.json.serializer.JsonSerializerConfig;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * JsonArray is an array of {@link JsonElement}s. It includes methods for accessing members as various
@@ -170,6 +171,49 @@ public class JsonArray extends ArrayList<JsonElement> {
     var value = getArrayOrNull(index);
 
     return value == null ? null : mapper.toList(value);
+  }
+
+  /**
+   * Returns the {@link List} of type T at the specified position in this {@link JsonArray}, converted from a nested
+   * {@link JsonArray} by applying the converter to each element. This works for arrays of any element type, for example
+   * {@code getList(0, JsonElement::asString)}.
+   *
+   * @param index     the index of the list to return
+   * @param converter the function used to convert each {@link JsonElement}
+   * @param <T>       the type of the list elements
+   * @return the converted list at specified index
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_ARRAY} or the converter rejects an element
+   */
+  public <T> List<T> getList(int index, Function<JsonElement, T> converter) {
+    return getArray(index).toList(converter);
+  }
+
+  /**
+   * Returns the {@link List} of type T at the specified position in this {@link JsonArray}, converted from a nested
+   * {@link JsonArray} by applying the converter to each element. If the {@link JsonElement} at index is
+   * {@link JsonElementType#NULL} then {@code null} is returned.
+   *
+   * @param index     the index of the list to return
+   * @param converter the function used to convert each {@link JsonElement}
+   * @param <T>       the type of the list elements
+   * @return the converted list at specified index or {@code null} if {@link JsonElementType#NULL}
+   * @throws JsonElementTypeException if {@link JsonElement} at index is not of type {@link JsonElementType#JSON_ARRAY} or the converter rejects an element
+   */
+  @Nullable
+  public <T> List<T> getListOrNull(int index, Function<JsonElement, T> converter) {
+    var value = getArrayOrNull(index);
+
+    return value == null ? null : value.toList(converter);
+  }
+
+  <T> List<T> toList(Function<JsonElement, T> converter) {
+    List<T> list = new ArrayList<>(size());
+
+    for (JsonElement jsonElement : this) {
+      list.add(converter.apply(jsonElement));
+    }
+
+    return list;
   }
 
   /**

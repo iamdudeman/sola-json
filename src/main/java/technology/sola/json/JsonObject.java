@@ -11,6 +11,7 @@ import technology.sola.json.serializer.JsonSerializerConfig;
 
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * JsonObject is a {@link java.util.Map} of {@link JsonElement}. It includes methods for accessing members as various
@@ -208,6 +209,39 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
     var value = getArrayOrNull(key);
 
     return value == null ? null : mapper.toList(value);
+  }
+
+  /**
+   * Returns the {@link List} of type T for the specified key, converted from a {@link JsonArray} by applying the
+   * converter to each element. This works for arrays of any element type, for example
+   * {@code getList("tags", JsonElement::asString)}.
+   *
+   * @param key       the key of the list to be returned
+   * @param converter the function used to convert each {@link JsonElement}
+   * @param <T>       the type of the list elements
+   * @return the converted list to which the specified key is mapped
+   * @throws JsonElementTypeException if {@link JsonElement} at key is not of type {@link JsonElementType#JSON_ARRAY} or the converter rejects an element
+   * @throws JsonMissingKeyException if the key is not present
+   */
+  public <T> List<T> getList(String key, Function<JsonElement, T> converter) {
+    return getArray(key).toList(converter);
+  }
+
+  /**
+   * Returns the {@link List} of type T for the specified key, converted from a {@link JsonArray} by applying the
+   * converter to each element. Returns null if the key is missing or if the value is {@link JsonElementType#NULL}.
+   *
+   * @param key       the key of the list to be returned
+   * @param converter the function used to convert each {@link JsonElement}
+   * @param <T>       the type of the list elements
+   * @return the converted list to which the specified key is mapped or null if the key is missing or if the value is {@link JsonElementType#NULL}
+   * @throws JsonElementTypeException if {@link JsonElement} at key is not of type {@link JsonElementType#JSON_ARRAY} or the converter rejects an element
+   */
+  @Nullable
+  public <T> List<T> getListOrNull(String key, Function<JsonElement, T> converter) {
+    var value = getArrayOrNull(key);
+
+    return value == null ? null : value.toList(converter);
   }
 
   /**

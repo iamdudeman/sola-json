@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
+import technology.sola.json.exception.JsonElementTypeException;
 import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.exception.SolaJsonException;
 
@@ -388,6 +389,34 @@ class JsonObjectTest {
 
       assertNull(root.getListOrNull(TEST_KEY, TestPojo.JSON_MAPPER));
       assertNull(root.getListOrNull(TEST_MISSING_KEY, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getList_shouldConvertWithFunction() {
+      root.put(TEST_KEY, new JsonArray().add("a").add("b"));
+
+      assertEquals(List.of("a", "b"), root.getList(TEST_KEY, JsonElement::asString));
+      assertEquals(List.of("a", "b"), root.getListOrNull(TEST_KEY, JsonElement::asString));
+    }
+
+    @Test
+    void getList_withFunction_shouldThrowForMissingKey() {
+      assertThrows(JsonMissingKeyException.class, () -> root.getList(TEST_MISSING_KEY, JsonElement::asString));
+    }
+
+    @Test
+    void getList_withFunction_shouldThrowForWrongElementType() {
+      root.put(TEST_KEY, new JsonArray().add("a").add(1));
+
+      assertThrows(JsonElementTypeException.class, () -> root.getList(TEST_KEY, JsonElement::asString));
+    }
+
+    @Test
+    void getListOrNull_withFunction_shouldReturnNullForMissingKeyAndJsonNull() {
+      root.putNull(TEST_KEY);
+
+      assertNull(root.getListOrNull(TEST_KEY, JsonElement::asString));
+      assertNull(root.getListOrNull(TEST_MISSING_KEY, JsonElement::asString));
     }
   }
 }

@@ -3,6 +3,7 @@ package technology.sola.json;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import technology.sola.json.exception.JsonElementTypeException;
 
 import java.util.List;
 
@@ -211,6 +212,28 @@ class JsonArrayTest {
       root.addNull();
 
       assertNull(root.getListOrNull(0, TestPojo.JSON_MAPPER));
+    }
+
+    @Test
+    void getList_shouldConvertWithFunction() {
+      root.add(new JsonArray().add(1L).add(2L));
+
+      assertEquals(List.of(1L, 2L), root.getList(0, JsonElement::asLong));
+      assertEquals(List.of(1L, 2L), root.getListOrNull(0, JsonElement::asLong));
+    }
+
+    @Test
+    void getList_withFunction_shouldThrowForWrongElementType() {
+      root.add(new JsonArray().add(1L).add("two"));
+
+      assertThrows(JsonElementTypeException.class, () -> root.getList(0, JsonElement::asLong));
+    }
+
+    @Test
+    void getListOrNull_withFunction_shouldReturnNullForJsonNull() {
+      root.addNull();
+
+      assertNull(root.getListOrNull(0, JsonElement::asLong));
     }
   }
 }
