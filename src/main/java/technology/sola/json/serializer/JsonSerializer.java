@@ -76,18 +76,48 @@ public class JsonSerializer {
   }
 
   private String escapeNonUnicode(String s) {
-    return s.replace("\\", "\\\\")
-      .replace("\t", "\\t")
-      .replace("\b", "\\b")
-      .replace("\n", "\\n")
-      .replace("\r", "\\r")
-      .replace("\f", "\\f")
-      .replace("\"", "\\\"")
-      // line separator
-      .replace("\u2028", "\\u2028")
-      // paragraph separator
-      .replace("\u2029", "\\u2029")
-      ;
+    StringBuilder escaped = null;
+
+    for (int i = 0; i < s.length(); i++) {
+      char c = s.charAt(i);
+      String replacement = switch (c) {
+        case '\\' -> "\\\\";
+        case '"' -> "\\\"";
+        case '\t' -> "\\t";
+        case '\b' -> "\\b";
+        case '\n' -> "\\n";
+        case '\r' -> "\\r";
+        case '\f' -> "\\f";
+        // line separator and paragraph separator
+        case '\u2028', '\u2029' -> String.format("\\u%04x", (int) c);
+        default -> c < 0x20 || isLoneSurrogate(s, i) ? String.format("\\u%04x", (int) c) : null;
+      };
+
+      if (replacement != null) {
+        if (escaped == null) {
+          escaped = new StringBuilder(s.length() + 16).append(s, 0, i);
+        }
+        escaped.append(replacement);
+      } else if (escaped != null) {
+        escaped.append(c);
+      }
+    }
+
+    return escaped == null ? s : escaped.toString();
+  }
+
+  private boolean isLoneSurrogate(String s, int i) {
+    char c = s.charAt(i);
+
+    if (Character.isHighSurrogate(c)) {
+      return i + 1 >= s.length() || !Character.isLowSurrogate(s.charAt(i + 1));
+    }
+
+    if (Character.isLowSurrogate(c)) {
+      return i == 0 || !Character.isHighSurrogate(s.charAt(i - 1));
+    }
+
+    return false;
   }
 
   private void appendJsonObject(StringBuilder stringBuilder, JsonObject jsonObject, int depth) {

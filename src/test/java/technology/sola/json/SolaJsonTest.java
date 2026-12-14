@@ -184,6 +184,36 @@ class SolaJsonTest {
   }
 
   @Test
+  void serialize_shouldEscapeControlCharacters() {
+    JsonObject jsonObject = new JsonObject();
+    jsonObject.put("key\u0001", "value\u0000\u001f\u2028");
+
+    String serialized = solaJson.stringify(jsonObject);
+
+    assertEquals(
+      "{\"key\\u0001\":\"value\\u0000\\u001f\\u2028\"}",
+      serialized
+    );
+    assertEquals(jsonObject, solaJson.parse(serialized).asObject());
+  }
+
+  @Test
+  void serialize_shouldEscapeLoneSurrogates() {
+    JsonArray jsonArray = new JsonArray();
+    jsonArray.add("\uD800");
+    jsonArray.add("a\uDC00b");
+    jsonArray.add("\uDC00\uD800");
+    jsonArray.add("\uD83D\uDE00");
+
+    String serialized = solaJson.stringify(jsonArray);
+
+    assertEquals(
+      "[\"\\ud800\",\"a\\udc00b\",\"\\udc00\\ud800\",\"\uD83D\uDE00\"]",
+      serialized
+    );
+  }
+
+  @Test
   void serialize_withSpaces() {
     JsonArray jsonArray = new JsonArray();
     jsonArray.addNull();
