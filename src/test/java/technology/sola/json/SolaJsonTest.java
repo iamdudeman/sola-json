@@ -168,6 +168,22 @@ class SolaJsonTest {
   }
 
   @Test
+  void serialize_shouldEscapeObjectKeys() {
+    JsonObject jsonObject = new JsonObject();
+    jsonObject.put("quo\"te", 1);
+    jsonObject.put("back\\slash", 2);
+    jsonObject.put("new\nline", 3);
+
+    String serialized = solaJson.stringify(jsonObject);
+
+    assertEquals(
+      "{\"quo\\\"te\":1,\"back\\\\slash\":2,\"new\\nline\":3}",
+      serialized
+    );
+    assertEquals(jsonObject, solaJson.parse(serialized).asObject());
+  }
+
+  @Test
   void serialize_withSpaces() {
     JsonArray jsonArray = new JsonArray();
     jsonArray.addNull();

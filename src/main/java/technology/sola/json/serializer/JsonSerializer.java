@@ -98,7 +98,7 @@ public class JsonSerializer {
     jsonObject.forEach((key, value) -> {
       appendNewLine(stringBuilder, depth);
 
-      stringBuilder.append("\"").append(key).append("\"").append(separator);
+      stringBuilder.append("\"").append(escapeNonUnicode(key)).append("\"").append(separator);
       appendJsonElement(stringBuilder, value, depth + 1);
       stringBuilder.append(",");
     });
