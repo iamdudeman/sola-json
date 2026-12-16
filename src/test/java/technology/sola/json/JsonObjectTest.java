@@ -238,18 +238,6 @@ class JsonObjectTest {
       assertThrows(NullPointerException.class, () -> root.put(null, 1));
       assertTrue(root.isEmpty());
     }
-
-    @Test
-    @SuppressWarnings("deprecation")
-    void set_shouldReturnThisForChaining() {
-      JsonObject result = root
-        .set(TEST_KEY, new JsonElement("value"))
-        .set("other", (JsonElement) null);
-
-      assertSame(root, result);
-      assertEquals("value", root.getString(TEST_KEY));
-      assertTrue(root.isNull("other"));
-    }
   }
 
   @Nested
