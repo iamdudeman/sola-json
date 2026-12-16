@@ -173,6 +173,36 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns this JsonElement's value as a String if its type is <a href="technology.sola.json/technology/sola/json/JsonElementType.html#STRING"><code>JsonElementType.STRING</code></a> or else throws
  <a href="technology.sola.json/technology/sola/json/exception/JsonElementTypeException.html" title="class in technology.sola.json.exception"><code>JsonElementTypeException</code></a>.</div>
 </dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#at(java.lang.String)" class="member-name-link">at(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer
+ (<a href="https://www.rfc-editor.org/rfc/rfc6901">RFC 6901</a>), relative to this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonElement.html#at(java.lang.String)" class="member-name-link">at(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json">JsonElement</a></dt>
+<dd>
+<div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer
+ (<a href="https://www.rfc-editor.org/rfc/rfc6901">RFC 6901</a>), relative to this <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#at(java.lang.String)" class="member-name-link">at(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer
+ (<a href="https://www.rfc-editor.org/rfc/rfc6901">RFC 6901</a>), relative to this <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#atOrNull(java.lang.String)" class="member-name-link">atOrNull(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
+<dd>
+<div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer, relative to this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>, or <code>null</code>
+ if there is no element at the pointer.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonElement.html#atOrNull(java.lang.String)" class="member-name-link">atOrNull(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json">JsonElement</a></dt>
+<dd>
+<div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer, relative to this <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a>, or <code>null</code>
+ if there is no element at the pointer.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/JsonObject.html#atOrNull(java.lang.String)" class="member-name-link">atOrNull(String)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json">JsonObject</a></dt>
+<dd>
+<div class="block">Returns the <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer, relative to this <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>, or <code>null</code>
+ if there is no element at the pointer.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:B">B</h2>
 <dl class="index">
@@ -491,6 +521,8 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the object of type T for the specified key, converted from a <a href="technology.sola.json/technology/sola/json/JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> using the <a href="technology.sola.json/technology/sola/json/mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>.</div>
 </dd>
+<dt><a href="technology.sola.json/technology/sola/json/exception/JsonPointerException.html#getPointer()" class="member-name-link">getPointer()</a> - Method in exception technology.sola.json.exception.<a href="technology.sola.json/technology/sola/json/exception/JsonPointerException.html" title="class in technology.sola.json.exception">JsonPointerException</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="technology.sola.json/technology/sola/json/JsonArray.html#getString(int)" class="member-name-link">getString(int)</a> - Method in class technology.sola.json.<a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json">JsonArray</a></dt>
 <dd>
 <div class="block">Returns the String at the specified position in this <a href="technology.sola.json/technology/sola/json/JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>.</div>
@@ -772,6 +804,15 @@ loadScripts(document, 'script');</script>
 <dt><a href="technology.sola.json/technology/sola/json/parser/JsonParser.html#%3Cinit%3E(technology.sola.json.tokenizer.JsonTokenizer)" class="member-name-link">JsonParser(JsonTokenizer)</a> - Constructor for class technology.sola.json.parser.<a href="technology.sola.json/technology/sola/json/parser/JsonParser.html" title="class in technology.sola.json.parser">JsonParser</a></dt>
 <dd>
 <div class="block">Creates a new instance using the provided <a href="technology.sola.json/technology/sola/json/tokenizer/JsonTokenizer.html" title="class in technology.sola.json.tokenizer"><code>JsonTokenizer</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/exception/JsonPointerException.html" class="type-name-link" title="class in technology.sola.json.exception">JsonPointerException</a> - Exception in <a href="technology.sola.json/technology/sola/json/exception/package-summary.html">technology.sola.json.exception</a></dt>
+<dd>
+<div class="block">Exception thrown when a JSON Pointer has invalid syntax or does not resolve to a
+ <a href="technology.sola.json/technology/sola/json/JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a>.</div>
+</dd>
+<dt><a href="technology.sola.json/technology/sola/json/exception/JsonPointerException.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">JsonPointerException(String, String)</a> - Constructor for exception technology.sola.json.exception.<a href="technology.sola.json/technology/sola/json/exception/JsonPointerException.html" title="class in technology.sola.json.exception">JsonPointerException</a></dt>
+<dd>
+<div class="block">Creates a new instance of this exception.</div>
 </dd>
 <dt><a href="technology.sola.json/technology/sola/json/serializer/JsonSerializer.html" class="type-name-link" title="class in technology.sola.json.serializer">JsonSerializer</a> - Class in <a href="technology.sola.json/technology/sola/json/serializer/package-summary.html">technology.sola.json.serializer</a></dt>
 <dd>

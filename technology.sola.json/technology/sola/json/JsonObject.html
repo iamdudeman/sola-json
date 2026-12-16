@@ -127,6 +127,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns an unmodifiable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a> view of this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#at(java.lang.String)" class="member-name-link">at</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pointer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer
+ (<a href="https://www.rfc-editor.org/rfc/rfc6901">RFC 6901</a>), relative to this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#atOrNull(java.lang.String)" class="member-name-link">atOrNull</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pointer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer, relative to this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>, or <code>null</code>
+ if there is no element at the pointer.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clear()" class="member-name-link">clear</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -557,6 +569,41 @@ loadScripts(document, 'script');</script>
 <dd><code>key</code> - the key of the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> to return</dd>
 <dt>Returns:</dt>
 <dd>the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> or <code>null</code> if the key is not present</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="at(java.lang.String)">
+<h3>at</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></span>&nbsp;<span class="element-name">at</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pointer)</span></div>
+<div class="block">Returns the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer
+ (<a href="https://www.rfc-editor.org/rfc/rfc6901">RFC 6901</a>), relative to this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>. For example
+ <code>at("/a/b/0")</code>. Within a key <code>~</code> is written as <code>~0</code> and <code>/</code> as <code>~1</code>. An empty
+ pointer refers to this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a> itself.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pointer</code> - the JSON Pointer</dd>
+<dt>Returns:</dt>
+<dd>the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the pointer</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonPointerException.html" title="class in technology.sola.json.exception">JsonPointerException</a></code> - if the pointer has invalid syntax or there is no element at the pointer</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="atOrNull(java.lang.String)">
+<h3>atOrNull</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="JsonElement.html" title="class in technology.sola.json">JsonElement</a></span>&nbsp;<span class="element-name">atOrNull</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pointer)</span></div>
+<div class="block">Returns the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the specified JSON Pointer, relative to this <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>, or <code>null</code>
+ if there is no element at the pointer. An element that is present with a JSON null value is returned as a
+ <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> of type <a href="JsonElementType.html#NULL"><code>JsonElementType.NULL</code></a>. See <a href="#at(java.lang.String)"><code>at(String)</code></a> for the pointer syntax.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pointer</code> - the JSON Pointer</dd>
+<dt>Returns:</dt>
+<dd>the <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a> at the pointer or <code>null</code> if there is none</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonPointerException.html" title="class in technology.sola.json.exception">JsonPointerException</a></code> - if the pointer has invalid syntax</dd>
 </dl>
 </section>
 </li>
