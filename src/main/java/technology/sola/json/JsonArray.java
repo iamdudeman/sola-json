@@ -4,6 +4,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.json.exception.JsonElementTypeException;
 import technology.sola.json.exception.JsonNonFiniteNumberException;
+import technology.sola.json.exception.JsonPointerException;
 import technology.sola.json.mapper.JsonMapper;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
@@ -97,6 +98,34 @@ public class JsonArray implements Iterable<JsonElement> {
     elements.set(index, nullToJsonNull(element));
 
     return this;
+  }
+
+  /**
+   * Returns the {@link JsonElement} at the specified JSON Pointer
+   * (<a href="https://www.rfc-editor.org/rfc/rfc6901">RFC 6901</a>), relative to this {@link JsonArray}. For example
+   * {@code at("/0/a")}. Within a key {@code ~} is written as {@code ~0} and {@code /} as {@code ~1}. An empty
+   * pointer refers to this {@link JsonArray} itself.
+   *
+   * @param pointer the JSON Pointer
+   * @return the {@link JsonElement} at the pointer
+   * @throws JsonPointerException if the pointer has invalid syntax or there is no element at the pointer
+   */
+  public JsonElement at(String pointer) {
+    return new JsonElement(this).at(pointer);
+  }
+
+  /**
+   * Returns the {@link JsonElement} at the specified JSON Pointer, relative to this {@link JsonArray}, or {@code null}
+   * if there is no element at the pointer. An element that is present with a JSON null value is returned as a
+   * {@link JsonElement} of type {@link JsonElementType#NULL}. See {@link #at(String)} for the pointer syntax.
+   *
+   * @param pointer the JSON Pointer
+   * @return the {@link JsonElement} at the pointer or {@code null} if there is none
+   * @throws JsonPointerException if the pointer has invalid syntax
+   */
+  @Nullable
+  public JsonElement atOrNull(String pointer) {
+    return new JsonElement(this).atOrNull(pointer);
   }
 
   /**
