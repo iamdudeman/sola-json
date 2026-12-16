@@ -10,20 +10,28 @@ import technology.sola.json.serializer.JsonSerializerConfig;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 /**
  * JsonArray is an array of {@link JsonElement}s. It includes methods for accessing members as various
  * Java types.
+ * <p>
+ * Elements are never Java {@code null}. A {@code null} element is stored as {@link JsonElement#NULL}. Use
+ * {@link #asList()} when a {@link List} is needed.
  */
 @NullMarked
-public class JsonArray extends ArrayList<JsonElement> {
+public class JsonArray implements Iterable<JsonElement> {
+  private final List<JsonElement> elements;
+
   /**
    * Constructs an empty {@link JsonArray} with an initial capacity of ten.
    */
   public JsonArray() {
-    super();
+    elements = new ArrayList<>();
   }
 
   /**
@@ -33,18 +41,106 @@ public class JsonArray extends ArrayList<JsonElement> {
    * @throws IllegalArgumentException if specified, initial capacity is negative
    */
   public JsonArray(int initialCapacity) {
-    super(initialCapacity);
+    elements = new ArrayList<>(initialCapacity);
   }
 
   /**
-   * Constructs a list containing the elements of the specified collection, in the order they are returned by the
-   * collection's iterator.
+   * Constructs a {@link JsonArray} containing the elements of the specified collection, in the order they are returned by
+   * the collection's iterator. Any {@code null} elements are stored as {@link JsonElement#NULL}.
    *
-   * @param jsonElements the collection whose elements are to be placed into this list
-   * @throws NullPointerException – if the specified collection is null
+   * @param jsonElements the collection whose elements are to be placed into this {@link JsonArray}
+   * @throws NullPointerException if the specified collection is null
    */
-  public JsonArray(Collection<? extends JsonElement> jsonElements) {
-    super(jsonElements);
+  public JsonArray(Collection<? extends @Nullable JsonElement> jsonElements) {
+    elements = new ArrayList<>(jsonElements.size());
+
+    for (JsonElement jsonElement : jsonElements) {
+      elements.add(nullToJsonNull(jsonElement));
+    }
+  }
+
+  /**
+   * @return the number of elements in this {@link JsonArray}
+   */
+  public int size() {
+    return elements.size();
+  }
+
+  /**
+   * @return true if this {@link JsonArray} has no elements
+   */
+  public boolean isEmpty() {
+    return elements.isEmpty();
+  }
+
+  /**
+   * Returns the {@link JsonElement} at the specified position in this {@link JsonArray}.
+   *
+   * @param index the index of the {@link JsonElement} to return
+   * @return the {@link JsonElement} at specified index
+   * @throws IndexOutOfBoundsException if the index is out of range
+   */
+  public JsonElement get(int index) {
+    return elements.get(index);
+  }
+
+  /**
+   * Replaces the {@link JsonElement} at the specified position in this {@link JsonArray}. A {@code null} element is
+   * stored as {@link JsonElement#NULL}.
+   *
+   * @param index   the index of the {@link JsonElement} to replace
+   * @param element the {@link JsonElement} to store
+   * @return this
+   * @throws IndexOutOfBoundsException if the index is out of range
+   */
+  public JsonArray set(int index, @Nullable JsonElement element) {
+    elements.set(index, nullToJsonNull(element));
+
+    return this;
+  }
+
+  /**
+   * Removes the {@link JsonElement} at the specified position in this {@link JsonArray}.
+   *
+   * @param index the index of the {@link JsonElement} to remove
+   * @return the removed {@link JsonElement}
+   * @throws IndexOutOfBoundsException if the index is out of range
+   */
+  public JsonElement remove(int index) {
+    return elements.remove(index);
+  }
+
+  /**
+   * Removes all elements from this {@link JsonArray}.
+   */
+  public void clear() {
+    elements.clear();
+  }
+
+  /**
+   * Returns a read-only iterator over the elements in this {@link JsonArray}.
+   *
+   * @return the iterator, which does not support {@link Iterator#remove()}
+   */
+  @Override
+  public Iterator<JsonElement> iterator() {
+    return asList().iterator();
+  }
+
+  /**
+   * @return a sequential {@link Stream} of the elements in this {@link JsonArray}
+   */
+  public Stream<JsonElement> stream() {
+    return elements.stream();
+  }
+
+  /**
+   * Returns an unmodifiable {@link List} view of this {@link JsonArray}. Later changes to this array are visible in it.
+   *
+   * @return the unmodifiable {@link List} view
+   */
+  public List<JsonElement> asList() {
+    return Collections.unmodifiableList(elements);
   }
 
   /**
@@ -408,14 +504,52 @@ public class JsonArray extends ArrayList<JsonElement> {
     return get(index).isNull();
   }
 
-  @Override
-  public boolean add(@Nullable JsonElement jsonElement) {
-    return super.add(jsonElement == null ? JsonElement.NULL : jsonElement);
+  /**
+   * Appends the specified {@link JsonElement} to the end of this {@link JsonArray}. A {@code null} element is stored as
+   * {@link JsonElement#NULL}.
+   *
+   * @param jsonElement the {@link JsonElement} to append
+   * @return this
+   */
+  public JsonArray add(@Nullable JsonElement jsonElement) {
+    elements.add(nullToJsonNull(jsonElement));
+
+    return this;
   }
 
-  @Override
-  public void add(int index, @Nullable JsonElement element) {
-    super.add(index, element == null ? JsonElement.NULL : element);
+  /**
+   * Inserts the specified {@link JsonElement} at the specified position in this {@link JsonArray}. A {@code null} element
+   * is stored as {@link JsonElement#NULL}.
+   *
+   * @param index   the index to insert the {@link JsonElement} at
+   * @param element the {@link JsonElement} to insert
+   * @return this
+   * @throws IndexOutOfBoundsException if the index is out of range
+   */
+  public JsonArray add(int index, @Nullable JsonElement element) {
+    elements.add(index, nullToJsonNull(element));
+
+    return this;
+  }
+
+  /**
+   * Appends all the specified elements, which can be another {@link JsonArray}, to the end of this {@link JsonArray}. Any
+   * {@code null} elements are stored as {@link JsonElement#NULL}.
+   *
+   * @param jsonElements the elements to append
+   * @return this
+   */
+  public JsonArray addAll(Iterable<? extends @Nullable JsonElement> jsonElements) {
+    // collected first so that this array, or a view of it, can be appended to itself
+    List<JsonElement> newElements = new ArrayList<>();
+
+    for (JsonElement jsonElement : jsonElements) {
+      newElements.add(nullToJsonNull(jsonElement));
+    }
+
+    elements.addAll(newElements);
+
+    return this;
   }
 
   /**
@@ -610,6 +744,16 @@ public class JsonArray extends ArrayList<JsonElement> {
     return add(value == null ? null : mapper.toJson(value));
   }
 
+  @Override
+  public boolean equals(@Nullable Object other) {
+    return this == other || other instanceof JsonArray otherJsonArray && elements.equals(otherJsonArray.elements);
+  }
+
+  @Override
+  public int hashCode() {
+    return elements.hashCode();
+  }
+
   /**
    * Formats this {@link JsonArray} as a string with no indentation.
    *
@@ -632,5 +776,9 @@ public class JsonArray extends ArrayList<JsonElement> {
     );
 
     return jsonSerializer.serialize(this);
+  }
+
+  private static JsonElement nullToJsonNull(@Nullable JsonElement jsonElement) {
+    return jsonElement == null ? JsonElement.NULL : jsonElement;
   }
 }

@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import technology.sola.json.exception.JsonElementTypeException;
 
+import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -162,6 +164,88 @@ class JsonArrayTest {
       assertTrue(result.isNull(11));
       assertTrue(result.isNull(12));
       assertTrue(result.isNull(13));
+    }
+  }
+
+  @Nested
+  class elements {
+    @Test
+    void shouldAccessAndModifyElements() {
+      assertTrue(root.isEmpty());
+
+      root.add(new JsonElement(1)).add(new JsonElement(3)).add(1, new JsonElement(2));
+
+      assertEquals("[1,2,3]", root.toString());
+      assertEquals(3, root.size());
+      assertFalse(root.isEmpty());
+      assertEquals(new JsonElement(2), root.get(1));
+
+      assertSame(root, root.set(0, new JsonElement(5)));
+      assertEquals(new JsonElement(2), root.remove(1));
+      assertEquals("[5,3]", root.toString());
+      assertThrows(IndexOutOfBoundsException.class, () -> root.get(2));
+
+      root.clear();
+      assertTrue(root.isEmpty());
+    }
+
+    @Test
+    void shouldStoreNullAsJsonNull() {
+      List<JsonElement> withNull = Arrays.asList(new JsonElement(1), null);
+
+      root.add((JsonElement) null).add(0, null).add(1).set(2, null).addAll(withNull);
+
+      assertEquals("[null,null,null,1,null]", root.toString());
+      assertEquals("[1,null]", new JsonArray(withNull).toString());
+    }
+
+    @Test
+    void addAll_shouldAppendOtherArrayOrItself() {
+      root.add(1).addAll(new JsonArray().add(2));
+      root.addAll(root).addAll(root.asList());
+
+      assertEquals("[1,2,1,2,1,2,1,2]", root.toString());
+    }
+
+    @Test
+    void shouldIterateAndStream() {
+      root.add(1).add(2);
+      int sum = 0;
+
+      for (JsonElement element : root) {
+        sum += element.asInt();
+      }
+
+      assertEquals(3, sum);
+      assertEquals(List.of(1, 2), root.stream().map(JsonElement::asInt).toList());
+    }
+
+    @Test
+    void views_shouldReflectChangesAndBeUnmodifiable() {
+      List<JsonElement> list = root.asList();
+      root.add(1);
+
+      assertEquals(List.of(new JsonElement(1)), list);
+      assertThrows(UnsupportedOperationException.class, () -> list.set(0, null));
+
+      Iterator<JsonElement> iterator = root.iterator();
+      iterator.next();
+      assertThrows(UnsupportedOperationException.class, iterator::remove);
+    }
+  }
+
+  @Nested
+  class equality {
+    @Test
+    void shouldCompareElementsInOrder() {
+      JsonArray one = new JsonArray().add(1).add(new JsonArray().add(2));
+      JsonArray two = new JsonArray().add(1).add(new JsonArray().add(2));
+
+      assertEquals(one, two);
+      assertEquals(one.hashCode(), two.hashCode());
+      assertEquals(new JsonElement(one), new JsonElement(two));
+      assertNotEquals(new JsonArray().add(1).add(2), new JsonArray().add(2).add(1));
+      assertNotEquals(one, null);
     }
   }
 

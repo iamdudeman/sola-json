@@ -9,6 +9,7 @@ import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.exception.SolaJsonException;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -220,13 +221,26 @@ class JsonObjectTest {
   @Nested
   class putAndSetJsonElement {
     @Test
-    void put_shouldReturnPreviousValue() {
-      assertNull(root.put(TEST_KEY, new JsonElement(1)));
-      assertEquals(new JsonElement(1), root.put(TEST_KEY, new JsonElement(2)));
+    void put_shouldReturnThisForChaining() {
+      JsonObject result = root
+        .put(TEST_KEY, new JsonElement(1))
+        .put(TEST_KEY, new JsonElement(2))
+        .put("other", (JsonElement) null);
+
+      assertSame(root, result);
       assertEquals(2, root.getInt(TEST_KEY));
+      assertSame(JsonElement.NULL, root.get("other"));
+      assertEquals("{\"testKey\":2,\"other\":null}", root.toString());
     }
 
     @Test
+    void put_shouldThrowForNullKey() {
+      assertThrows(NullPointerException.class, () -> root.put(null, 1));
+      assertTrue(root.isEmpty());
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
     void set_shouldReturnThisForChaining() {
       JsonObject result = root
         .set(TEST_KEY, new JsonElement("value"))
@@ -235,6 +249,67 @@ class JsonObjectTest {
       assertSame(root, result);
       assertEquals("value", root.getString(TEST_KEY));
       assertTrue(root.isNull("other"));
+    }
+  }
+
+  @Nested
+  class members {
+    @Test
+    void shouldAccessAndRemoveMembers() {
+      assertTrue(root.isEmpty());
+
+      root.put("a", 1).putNull("b");
+
+      assertEquals(2, root.size());
+      assertFalse(root.isEmpty());
+      assertTrue(root.containsKey("b"));
+      assertFalse(root.containsKey(TEST_MISSING_KEY));
+      assertEquals(new JsonElement(1), root.get("a"));
+      assertNull(root.get(TEST_MISSING_KEY));
+
+      assertEquals(new JsonElement(1), root.remove("a"));
+      assertNull(root.remove("a"));
+      assertEquals(1, root.size());
+
+      root.clear();
+      assertTrue(root.isEmpty());
+    }
+
+    @Test
+    void shouldKeepInsertionOrder() {
+      root.put("z", 1).put("a", 2).put("m", 3);
+      StringBuilder visited = new StringBuilder();
+
+      root.forEach((key, value) -> visited.append(key).append(value.asInt()));
+
+      assertEquals("z1a2m3", visited.toString());
+      assertEquals(List.of("z", "a", "m"), List.copyOf(root.keySet()));
+    }
+
+    @Test
+    void views_shouldReflectChangesAndBeUnmodifiable() {
+      Map<String, JsonElement> map = root.asMap();
+      root.put(TEST_KEY, 1);
+
+      assertEquals(Map.of(TEST_KEY, new JsonElement(1)), map);
+      assertThrows(UnsupportedOperationException.class, () -> map.put("other", null));
+      assertThrows(UnsupportedOperationException.class, () -> map.entrySet().iterator().next().setValue(null));
+      assertThrows(UnsupportedOperationException.class, () -> root.keySet().remove(TEST_KEY));
+    }
+  }
+
+  @Nested
+  class equality {
+    @Test
+    void shouldCompareMembersIgnoringOrder() {
+      JsonObject one = new JsonObject().put("a", 1).put("b", new JsonObject().put("c", 2));
+      JsonObject two = new JsonObject().put("b", new JsonObject().put("c", 2)).put("a", 1);
+
+      assertEquals(one, two);
+      assertEquals(one.hashCode(), two.hashCode());
+      assertEquals(new JsonElement(one), new JsonElement(two));
+      assertNotEquals(one, two.put("a", 2));
+      assertNotEquals(one, null);
     }
   }
 
