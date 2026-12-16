@@ -9,21 +9,31 @@ import technology.sola.json.exception.JsonMissingKeyException;
 import technology.sola.json.serializer.JsonSerializer;
 import technology.sola.json.serializer.JsonSerializerConfig;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 /**
- * JsonObject is a {@link java.util.Map} of {@link JsonElement}. It includes methods for accessing members as various
- * Java types.
+ * JsonObject is a collection of {@link JsonElement}s associated with unique keys, kept in insertion order. It includes
+ * methods for accessing members as various Java types.
+ * <p>
+ * Keys and values are never Java {@code null}. A {@code null} value is stored as {@link JsonElement#NULL}. Use
+ * {@link #asMap()} when a {@link Map} is needed.
  */
 @NullMarked
-public class JsonObject extends LinkedHashMap<String, JsonElement> {
+public class JsonObject {
+  private final Map<String, JsonElement> members;
+
   /**
    * Constructs an empty {@link JsonObject} with the default initial capacity (16) and the default load factor (0.75).
    */
   public JsonObject() {
-    super();
+    members = new LinkedHashMap<>();
   }
 
   /**
@@ -33,7 +43,7 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @throws IllegalArgumentException if the initial capacity is negative.
    */
   public JsonObject(int initialCapacity) {
-    super(initialCapacity);
+    members = new LinkedHashMap<>(initialCapacity);
   }
 
   /**
@@ -44,7 +54,87 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
    * @throws IllegalArgumentException if the initial capacity is negative or the load factor is non-positive
    */
   public JsonObject(int initialCapacity, float loadFactor) {
-    super(initialCapacity, loadFactor);
+    members = new LinkedHashMap<>(initialCapacity, loadFactor);
+  }
+
+  /**
+   * @return the number of members in this {@link JsonObject}
+   */
+  public int size() {
+    return members.size();
+  }
+
+  /**
+   * @return true if this {@link JsonObject} has no members
+   */
+  public boolean isEmpty() {
+    return members.isEmpty();
+  }
+
+  /**
+   * Returns true if the key is present, including when its value is {@link JsonElementType#NULL}.
+   *
+   * @param key the key to check for
+   * @return true if the key is present
+   */
+  public boolean containsKey(String key) {
+    return members.containsKey(key);
+  }
+
+  /**
+   * Returns the {@link JsonElement} for desired key or {@code null} if the key is not present.
+   *
+   * @param key the key of the {@link JsonElement} to return
+   * @return the {@link JsonElement} or {@code null} if the key is not present
+   */
+  @Nullable
+  public JsonElement get(String key) {
+    return members.get(key);
+  }
+
+  /**
+   * Removes the member with specified key if it is present.
+   *
+   * @param key the key of the member to remove
+   * @return the removed {@link JsonElement} or {@code null} if the key was not present
+   */
+  @Nullable
+  public JsonElement remove(String key) {
+    return members.remove(key);
+  }
+
+  /**
+   * Removes all members from this {@link JsonObject}.
+   */
+  public void clear() {
+    members.clear();
+  }
+
+  /**
+   * Performs the action for each member of this {@link JsonObject} in insertion order.
+   *
+   * @param action the action to perform for each key and value
+   */
+  public void forEach(BiConsumer<? super String, ? super JsonElement> action) {
+    members.forEach(action);
+  }
+
+  /**
+   * Returns an unmodifiable view of the keys in this {@link JsonObject}. Later changes to this object are visible in it.
+   *
+   * @return the unmodifiable view of the keys
+   */
+  public Set<String> keySet() {
+    return Collections.unmodifiableSet(members.keySet());
+  }
+
+  /**
+   * Returns an unmodifiable {@link Map} view of this {@link JsonObject}. Later changes to this object are visible in it.
+   *
+   * @return the unmodifiable {@link Map} view
+   */
+  public Map<String, JsonElement> asMap() {
+    return Collections.unmodifiableMap(members);
   }
 
   /**
@@ -571,30 +661,15 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
   /**
    * Associates a {@link JsonElement} with a specified key. A {@code null} value is stored as
    * {@link JsonElement#NULL}.
-   * <p>
-   * Unlike the other {@code put} overloads, this one follows the {@link java.util.Map#put} contract and returns the
-   * previous value rather than this {@link JsonObject}. Use {@link #set(String, JsonElement)} to chain calls.
-   *
-   * @param key   the key to associate the {@code JsonElement} with
-   * @param value the {@code JsonElement} to associate
-   * @return the previous value associated with the key, or {@code null} if there was none
-   */
-  @Override
-  @Nullable
-  public JsonElement put(String key, @Nullable JsonElement value) {
-    return super.put(key, value == null ? JsonElement.NULL : value);
-  }
-
-  /**
-   * Associates a {@link JsonElement} with a specified key and returns this {@link JsonObject} for chaining. A
-   * {@code null} value is stored as {@link JsonElement#NULL}.
    *
    * @param key   the key to associate the {@code JsonElement} with
    * @param value the {@code JsonElement} to associate
    * @return this
+   * @throws NullPointerException if the key is null
    */
-  public JsonObject set(String key, @Nullable JsonElement value) {
-    put(key, value);
+  public JsonObject put(String key, @Nullable JsonElement value) {
+    Objects.requireNonNull(key, "key");
+    members.put(key, value == null ? JsonElement.NULL : value);
 
     return this;
   }
@@ -800,7 +875,6 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
 
   /**
    * Deep merges this {@link JsonObject} with another resulting in a new {@code JsonObject}. Neither object is modified.
-   * This is unrelated to {@link java.util.Map#merge}.
    * <ol>
    *   <li>If the key in both and each value is an object, then it will recursively merge and add to the result</li>
    *   <li>If the key in both and each value is not an object, a value from the right is added to the result</li>
@@ -841,6 +915,16 @@ public class JsonObject extends LinkedHashMap<String, JsonElement> {
     });
 
     return result;
+  }
+
+  @Override
+  public boolean equals(@Nullable Object other) {
+    return this == other || other instanceof JsonObject otherJsonObject && members.equals(otherJsonObject.members);
+  }
+
+  @Override
+  public int hashCode() {
+    return members.hashCode();
   }
 
   /**

@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.iamdudeman:sola-json:2.1.3")
+    implementation("com.github.iamdudeman:sola-json:<version>")
 }
 ```
 
