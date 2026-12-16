@@ -60,6 +60,18 @@ value
 }
 ```
 
+### Accessing nested values
+
+`at` looks up a nested element using a [JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901). It throws a
+`JsonPointerException` if there is no element at the path, while `atOrNull` returns `null`.
+
+```java
+JsonObject root = new SolaJson().parse("{\"users\":[{\"name\":\"Ada\"}]}").asObject();
+
+root.at("/users/0/name").asString(); // "Ada"
+root.atOrNull("/users/1/name"); // null
+```
+
 ### Usage with JsonMapper
 
 ```java
