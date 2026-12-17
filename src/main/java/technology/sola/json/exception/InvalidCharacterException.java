@@ -23,6 +23,8 @@ public class InvalidCharacterException extends JsonParseException {
   }
 
   /**
+   * Returns the invalid character.
+   *
    * @return the invalid character
    */
   public char getInvalidCharacter() {

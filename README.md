@@ -46,6 +46,7 @@ public class BasicUsage {
         root.put("key2", 10);
         System.out.println(solaJson.stringify(root));
         System.out.println(new SolaJson(new JsonSerializerConfig(2)).stringify(root));
+        System.out.println(root.toString(2)); // shorthand for pretty printing a single object
     }
 }
 ```
@@ -58,7 +59,43 @@ value
   "key": "value",
   "key2": 10
 }
+{
+  "key": "value",
+  "key2": 10
+}
 ```
+
+The root of a JSON string may be any JSON value, not only an object or array:
+
+```java
+SolaJson solaJson = new SolaJson();
+
+solaJson.parse("42").asInt(); // 42
+solaJson.stringify(new JsonElement("text")); // "text"
+```
+
+### Reading values
+
+`JsonObject` and `JsonArray` have typed accessors for each JSON type. Each accessor comes in three forms:
+
+```java
+JsonObject root = new SolaJson().parse("""
+    {"name": "Ada", "age": null, "tags": ["math", "engines"]}
+    """).asObject();
+
+root.getString("name");                   // "Ada", throws JsonMissingKeyException if the key is missing
+root.getInt("score", 0);                  // 0, the default is returned if the key is missing or the value is null
+root.getIntOrNull("age");                 // null, returned if the key is missing or the value is null
+root.getList("tags", JsonElement::asString); // ["math", "engines"]
+
+root.isNull("age");                       // true
+root.get("name").isString();              // true
+root.get("name").getType();               // JsonElementType.STRING
+```
+
+Each accessor throws a `JsonElementTypeException` if the value is a different type. `getDouble` and `getFloat` accept
+any JSON number, while `getInt` and `getLong` require a whole number (`getInt` throws an `ArithmeticException` if the
+value does not fit in an `int`).
 
 ### Accessing nested values
 
@@ -70,6 +107,18 @@ JsonObject root = new SolaJson().parse("{\"users\":[{\"name\":\"Ada\"}]}").asObj
 
 root.at("/users/0/name").asString(); // "Ada"
 root.atOrNull("/users/1/name"); // null
+```
+
+### Merging objects
+
+`deepMerge` returns a new `JsonObject`, recursively merging nested objects. When both objects have a key, the value
+from the argument wins. Neither object is modified.
+
+```java
+JsonObject defaults = new SolaJson().parse("{\"server\":{\"port\":80,\"host\":\"localhost\"}}").asObject();
+JsonObject overrides = new SolaJson().parse("{\"server\":{\"port\":8080}}").asObject();
+
+defaults.deepMerge(overrides); // {"server":{"port":8080,"host":"localhost"}}
 ```
 
 ### Usage with JsonMapper
@@ -95,6 +144,11 @@ public class JsonMapperUsage {
 
     static JsonMapper<Pojo> JSON_MAPPER = new JsonMapper<>() {
         @Override
+        public Class<Pojo> getObjectClass() {
+            return Pojo.class;
+        }
+
+        @Override
         public JsonObject toJson(Pojo object) {
             JsonObject jsonObject = new JsonObject();
 
@@ -104,7 +158,7 @@ public class JsonMapperUsage {
         }
 
         @Override
-        public TestPojo toObject(JsonObject jsonObject) {
+        public Pojo toObject(JsonObject jsonObject) {
             return new Pojo(jsonObject.getInt("value"));
         }
     };
@@ -114,8 +168,33 @@ public class JsonMapperUsage {
 ```shell
 # Output
 1
-{"value":1}
+{"value":10}
 ```
+
+Mappers can also be used directly on `JsonObject` and `JsonArray` members, for example
+`root.getObject("pojo", JSON_MAPPER)`, `root.getList("pojos", JSON_MAPPER)` and `root.put("pojo", pojo, JSON_MAPPER)`.
+
+### Error handling
+
+Every exception thrown by sola-json extends `SolaJsonException`, which is a `RuntimeException`. Errors in the JSON
+string itself throw a `JsonParseException` that reports where the error is:
+
+```java
+try {
+    new SolaJson().parse("{\"key\": tru}");
+} catch (JsonParseException e) {
+    System.out.println(e.getMessage());
+    System.out.println(e.getLine() + ":" + e.getColumn());
+}
+```
+
+| Exception                      | Thrown when                                                             |
+|--------------------------------|-------------------------------------------------------------------------|
+| `JsonParseException`           | the JSON string is invalid (subclasses describe the specific error)     |
+| `JsonElementTypeException`     | a value is read as the wrong type, for example `asString()` on a number |
+| `JsonMissingKeyException`      | a required key is not present in a `JsonObject`                         |
+| `JsonPointerException`         | a JSON Pointer is invalid or `at` finds no element                      |
+| `JsonNonFiniteNumberException` | a `NaN` or infinite number is used as a JSON value                      |
 
 ## Grammar
 
@@ -128,7 +207,7 @@ FALSE      := false
 L_BRACKET  := [
 L_CURLY    := {
 NULL       := null
-NUMBER     := ((-[1-9])|0)[0-9]+(.[0-9]+)?([eE][-+]?[0-9]+)
+NUMBER     := -?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][-+]?[0-9]+)?
 R_BRACKET  := ]
 R_CURLY    := }
 STRING     := " (Any codepoint except " or \ or control characters) "
@@ -139,7 +218,7 @@ TRUE       := true
 
 ```
 <root>    := <value>
-<object>  := L_CURLY (<pair> (COMMA <pair>)*)? R_BRACKET
+<object>  := L_CURLY (<pair> (COMMA <pair>)*)? R_CURLY
 <array>   := L_BRACKET (<value> (COMMA <value>)*)? R_BRACKET
 <pair>    := STRING COLON <value>
 <value>   := STRING | NUMBER | <object> | <array> | TRUE | FALSE | NULL

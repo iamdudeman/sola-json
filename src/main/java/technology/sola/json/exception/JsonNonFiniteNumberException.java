@@ -21,6 +21,8 @@ public class JsonNonFiniteNumberException extends SolaJsonException {
   }
 
   /**
+   * Returns the non-finite value that was rejected.
+   *
    * @return the non-finite value that was rejected
    */
   public double getValue() {

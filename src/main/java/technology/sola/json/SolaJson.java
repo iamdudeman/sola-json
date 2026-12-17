@@ -1,6 +1,8 @@
 package technology.sola.json;
 
 import org.jspecify.annotations.NullMarked;
+import technology.sola.json.exception.JsonElementTypeException;
+import technology.sola.json.exception.JsonParseException;
 import technology.sola.json.mapper.JsonMapper;
 import technology.sola.json.parser.JsonParser;
 import technology.sola.json.serializer.JsonSerializer;
@@ -17,7 +19,8 @@ public class SolaJson {
   private final JsonSerializer jsonSerializer;
 
   /**
-   * Creates a new SolaJson instance with default {@link JsonSerializerConfig}.
+   * Creates a new SolaJson instance with default {@link JsonSerializerConfig}, which serializes compactly with no
+   * indentation or new lines.
    */
   public SolaJson() {
     this(new JsonSerializerConfig(0));
@@ -37,6 +40,7 @@ public class SolaJson {
    *
    * @param jsonString the JSON string to parse
    * @return the parsed {@code JsonElement}
+   * @throws JsonParseException if {@code jsonString} is not valid JSON
    */
   public JsonElement parse(String jsonString) {
     JsonTokenizer jsonTokenizer = new JsonTokenizer(jsonString);
@@ -52,6 +56,8 @@ public class SolaJson {
    * @param jsonMapper the {@code JsonMapper} to use during conversion
    * @param <T>        the type of the object to convert to
    * @return the converted Java object of type T
+   * @throws JsonParseException       if {@code jsonString} is not valid JSON
+   * @throws JsonElementTypeException if the root of {@code jsonString} is not a JSON object
    */
   public <T> T parse(String jsonString, JsonMapper<T> jsonMapper) {
     return jsonMapper.toObject(parse(jsonString).asObject());
@@ -64,6 +70,9 @@ public class SolaJson {
    * @param jsonMapper the {@code JsonMapper} to use during conversion
    * @param <T>        the type of the object to convert to
    * @return the converted List of type T
+   * @throws JsonParseException       if {@code jsonString} is not valid JSON
+   * @throws JsonElementTypeException if the root of {@code jsonString} is not a JSON array or an element
+   *                                  of it is not a JSON object
    */
   public <T> List<T> parseList(String jsonString, JsonMapper<T> jsonMapper) {
     return jsonMapper.toList(parse(jsonString).asArray());

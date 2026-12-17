@@ -1,5 +1,6 @@
 /**
- * Defines the sola-json API.
+ * Defines the sola-json API, a lightweight JSON parsing and serialization library with no runtime dependencies other
+ * than JSpecify nullness annotations. Start with {@link technology.sola.json.SolaJson}.
  */
 module technology.sola.json {
   requires org.jspecify;
