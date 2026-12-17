@@ -20,6 +20,8 @@ public class JsonMissingKeyException extends SolaJsonException {
   }
 
   /**
+   * Returns the key that was not found.
+   *
    * @return the key that was not found
    */
   public String getKey() {

@@ -33,6 +33,8 @@ public class InvalidSyntaxException extends JsonParseException {
   }
 
   /**
+   * Returns the name of the token that was received.
+   *
    * @return the name of the token that was received
    */
   public String getActual() {
@@ -40,6 +42,8 @@ public class InvalidSyntaxException extends JsonParseException {
   }
 
   /**
+   * Returns the names of the tokens that were expected, as an unmodifiable list.
+   *
    * @return the names of the tokens that were expected, as an unmodifiable list
    */
   public List<String> getExpected() {

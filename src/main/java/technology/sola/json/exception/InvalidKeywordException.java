@@ -26,6 +26,8 @@ public class InvalidKeywordException extends JsonParseException {
   }
 
   /**
+   * Returns the expected keyword.
+   *
    * @return the expected keyword
    */
   public String getExpected() {
@@ -33,6 +35,8 @@ public class InvalidKeywordException extends JsonParseException {
   }
 
   /**
+   * Returns the received keyword.
+   *
    * @return the received keyword
    */
   public String getActual() {

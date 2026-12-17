@@ -22,6 +22,8 @@ public class JsonPointerException extends SolaJsonException {
   }
 
   /**
+   * Returns the JSON Pointer that failed.
+   *
    * @return the JSON Pointer that failed
    */
   public String getPointer() {

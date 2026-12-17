@@ -22,6 +22,8 @@ public class NumberOutOfRangeException extends JsonParseException {
   }
 
   /**
+   * Returns the number as it appeared in the JSON string.
+   *
    * @return the number as it appeared in the JSON string
    */
   public String getValue() {
