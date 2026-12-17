@@ -1,6 +1,6 @@
 # todo list
 
-## Convenience methods (priority order)
+## Convenience methods
 
 1. `deepCopy()` on `JsonObject` and `JsonArray`
 
