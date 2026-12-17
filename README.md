@@ -196,25 +196,6 @@ try {
 | `JsonPointerException`         | a JSON Pointer is invalid or `at` finds no element                      |
 | `JsonNonFiniteNumberException` | a `NaN` or infinite number is used as a JSON value                      |
 
-## Migrating from 4.x
-
-5.0.0 includes breaking changes:
-
-* `JsonObject` no longer extends `LinkedHashMap` and `JsonArray` no longer extends `ArrayList`. Common methods such as
-  `get`, `put`, `remove`, `size`, `keySet`, `forEach` and iteration over a `JsonArray` are still available. Use
-  `JsonObject#asMap()` or `JsonArray#asList()` when a `Map` or `List` is needed.
-* All exceptions moved to the `technology.sola.json.exception` package. The `technology.sola.json.parser.exception`
-  and `technology.sola.json.tokenizer.exception` packages were removed.
-* The `technology.sola.json.parser` and `technology.sola.json.tokenizer` packages are no longer exported by the
-  module. Use `SolaJson` instead.
-* All exceptions now extend `SolaJsonException`.
-* Reading a missing key with an accessor such as `getString(key)` throws `JsonMissingKeyException` instead of a
-  `NullPointerException`.
-* `NaN` and infinite numbers are rejected with `JsonNonFiniteNumberException` instead of producing invalid JSON.
-* Parsing an empty or whitespace-only string throws an `InvalidSyntaxException` (a `JsonParseException`) instead of
-  an `ArrayIndexOutOfBoundsException`.
-* The root of a JSON string may now be any JSON value, not only an object or array.
-
 ## Grammar
 
 ### Terminals
