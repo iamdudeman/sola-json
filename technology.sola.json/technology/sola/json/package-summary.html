@@ -65,7 +65,24 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="package-signature">package <span class="element-name">technology.sola.json</span></div>
 <section class="package-description" id="package-description">
-<div class="block">This package provides the core classes for sola-json.</div>
+<div class="block">This package provides the core classes for sola-json.
+ <p>
+ <a href="SolaJson.html" title="class in technology.sola.json"><code>SolaJson</code></a> is the entry point for parsing JSON strings and serializing them back. Parsed
+ JSON is represented as a tree of <a href="JsonElement.html" title="class in technology.sola.json"><code>JsonElement</code></a>s, where objects are
+ <a href="JsonObject.html" title="class in technology.sola.json"><code>JsonObject</code></a>s and arrays are <a href="JsonArray.html" title="class in technology.sola.json"><code>JsonArray</code></a>s.
+ <pre><code>
+ SolaJson solaJson = new SolaJson();
+ JsonObject root = solaJson.parse("{\"users\":[{\"name\":\"Ada\"}]}").asObject();
+
+ root.getArray("users").getObject(0).getString("name"); // "Ada"
+ root.at("/users/0/name").asString();                   // "Ada", using a JSON Pointer
+
+ root.put("count", 1);
+ solaJson.stringify(root); // {"users":[{"name":"Ada"}],"count":1}
+ </code></pre>
+ <p>
+ To convert between JSON and your own Java types, implement a <a href="mapper/JsonMapper.html" title="interface in technology.sola.json.mapper"><code>JsonMapper</code></a>. Every
+ exception thrown by sola-json extends <a href="exception/SolaJsonException.html" title="class in technology.sola.json.exception"><code>SolaJsonException</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

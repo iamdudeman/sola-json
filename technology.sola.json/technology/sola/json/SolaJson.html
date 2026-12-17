@@ -93,7 +93,8 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">SolaJson</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new SolaJson instance with default <a href="serializer/JsonSerializerConfig.html" title="class in technology.sola.json.serializer"><code>JsonSerializerConfig</code></a>.</div>
+<div class="block">Creates a new SolaJson instance with default <a href="serializer/JsonSerializerConfig.html" title="class in technology.sola.json.serializer"><code>JsonSerializerConfig</code></a>, which serializes compactly with no
+ indentation or new lines.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(technology.sola.json.serializer.JsonSerializerConfig)" class="member-name-link">SolaJson</a><wbr>(<a href="serializer/JsonSerializerConfig.html" title="class in technology.sola.json.serializer">JsonSerializerConfig</a>&nbsp;config)</code></div>
 <div class="col-last odd-row-color">
@@ -178,7 +179,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>SolaJson</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SolaJson</span>()</div>
-<div class="block">Creates a new SolaJson instance with default <a href="serializer/JsonSerializerConfig.html" title="class in technology.sola.json.serializer"><code>JsonSerializerConfig</code></a>.</div>
+<div class="block">Creates a new SolaJson instance with default <a href="serializer/JsonSerializerConfig.html" title="class in technology.sola.json.serializer"><code>JsonSerializerConfig</code></a>, which serializes compactly with no
+ indentation or new lines.</div>
 </section>
 </li>
 <li>
@@ -210,6 +212,8 @@ loadScripts(document, 'script');</script>
 <dd><code>jsonString</code> - the JSON string to parse</dd>
 <dt>Returns:</dt>
 <dd>the parsed <code>JsonElement</code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonParseException.html" title="class in technology.sola.json.exception">JsonParseException</a></code> - if <code>jsonString</code> is not valid JSON</dd>
 </dl>
 </section>
 </li>
@@ -227,6 +231,9 @@ loadScripts(document, 'script');</script>
 <dd><code>jsonMapper</code> - the <code>JsonMapper</code> to use during conversion</dd>
 <dt>Returns:</dt>
 <dd>the converted Java object of type T</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonParseException.html" title="class in technology.sola.json.exception">JsonParseException</a></code> - if <code>jsonString</code> is not valid JSON</dd>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if the root of <code>jsonString</code> is not a JSON object</dd>
 </dl>
 </section>
 </li>
@@ -244,6 +251,10 @@ loadScripts(document, 'script');</script>
 <dd><code>jsonMapper</code> - the <code>JsonMapper</code> to use during conversion</dd>
 <dt>Returns:</dt>
 <dd>the converted List of type T</dd>
+<dt>Throws:</dt>
+<dd><code><a href="exception/JsonParseException.html" title="class in technology.sola.json.exception">JsonParseException</a></code> - if <code>jsonString</code> is not valid JSON</dd>
+<dd><code><a href="exception/JsonElementTypeException.html" title="class in technology.sola.json.exception">JsonElementTypeException</a></code> - if the root of <code>jsonString</code> is not a JSON array or an element
+                                  of it is not a JSON object</dd>
 </dl>
 </section>
 </li>
